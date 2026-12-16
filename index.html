@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f1ea;--panel:#fff;--ink:#141414;--muted:#8a877e;--line:#ece8dd;--yellow:#f5c518;--yellow-soft:#fdeec0;--orange:#ff5a1f;--green:#16a34a;--red:#dc2626}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
 .layout{display:flex;min-height:100vh}
 /* sidebar ala monokrom analitik */
 aside{width:232px;flex:0 0 232px;background:#faf8f2;border-right:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:22px}
@@ -17,9 +17,9 @@ aside{width:232px;flex:0 0 232px;background:#faf8f2;border-right:1px solid var(-
 .brand b{font-size:14px;display:block}.brand span{font-size:11px;color:var(--muted)}
 nav h4{margin:0 0 8px;font-size:11px;letter-spacing:.8px;color:var(--muted);text-transform:uppercase}
 nav a{display:flex;justify-content:space-between;padding:9px 11px;border-radius:10px;color:#444;text-decoration:none;font-size:13.5px;font-weight:500}
-nav a.active{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+nav a.active{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700;}
 .side-card{margin-top:auto;background:var(--ink);color:#fff;border-radius:16px;padding:16px}
-.side-card .label{font-size:11px;color:#bdbab0;text-transform:uppercase;letter-spacing:.8px}
+.side-card .label{font-size:11px;color:#bdbab0;letter-spacing:0}
 .side-card .big{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin:6px 0 2px}
 .side-card .sub{font-size:12px;color:#bdbab0}
 main{flex:1;padding:26px 30px;max-width:1240px;margin:0 auto;width:100%}
@@ -28,7 +28,7 @@ main{flex:1;padding:26px 30px;max-width:1240px;margin:0 auto;width:100%}
 .pills{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
 .pills span{padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;color:#555}
 .pills span.on{background:var(--ink);color:#fff}
-.badge{margin-left:auto;background:var(--yellow-soft);color:#8a6d00;border:1px solid #f3dd8f;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.5px}
+.badge{margin-left:auto;border-radius:8px;background:var(--yellow-soft);color:#8a6d00;border:1px solid #f3dd8f;padding:7px 14px;font-size:12px;font-weight:700}
 h1{font-size:30px;margin:14px 0 4px;letter-spacing:-.5px}
 .lede{color:var(--muted);font-size:14px;margin:0 0 22px}
 /* KPI cards */
@@ -52,7 +52,7 @@ canvas{width:100%;height:230px}
 .pick{border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;background:#fff}
 .pick-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .league{font-size:12px;color:var(--muted);font-weight:600}
-.result{margin-left:auto;padding:5px 18px;border-radius:999px;color:#fff;font-size:12px;font-weight:800;letter-spacing:.6px}
+.result{margin-left:auto;padding:5px 14px;border-radius:8px;color:#fff;font-size:12px;font-weight:800;}
 .result.win{background:var(--green)}.result.loss{background:var(--red)}.result.void{background:#a16207}.result.wait{background:var(--ink);color:var(--yellow)}
 .match{font-size:19px;font-weight:800;margin:10px 0 2px}
 .kickoff{color:var(--muted);font-size:12.5px}
@@ -63,7 +63,7 @@ canvas{width:100%;height:230px}
 .chip.profit-chip{margin-left:auto;font-family:'JetBrains Mono',monospace;font-weight:700}
 .reason{color:#6b6860;font-size:13px;line-height:1.65;margin-top:12px;background:#fdfaf0;border:1px solid #f6ecd2;border-radius:12px;padding:11px 14px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{color:var(--muted);text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:11px;text-transform:uppercase;letter-spacing:.7px}
+th{color:var(--muted);text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:0}
 td{padding:11px 8px;border-bottom:1px solid #f3f0e6}
 .mono{font-family:'JetBrains Mono',monospace}
 ul{margin:0;padding-left:18px;color:#55534c;font-size:13.5px;line-height:1.8}
@@ -75,8 +75,8 @@ footer{color:var(--muted);font-size:12px;padding:6px 0 20px}
 <body>
 <div class="layout">
 <aside>
-  <div class="brand"><div class="logo">S</div><div><b>Sideline Syndicate</b><span>Live Bet v3.1 · ROI Engine</span></div></div>
-  <nav><h4>Menu Utama</h4>
+  <div class="brand"><div class="logo">S</div><div><b>Sideline Syndicate</b><span>Live Bet v3.1, ROI Engine</span></div></div>
+  <nav><h4>Menu</h4>
     <a class="active" href="#">Dashboard</a><a href="#aktif">Pick Aktif</a><a href="#riwayat">Riwayat Pick</a><a href="#aturan">Aturan v3.1</a>
   </nav>
   <nav><h4>Sistem</h4>
@@ -87,10 +87,10 @@ footer{color:var(--muted);font-size:12px;padding:6px 0 20px}
 <main>
   <div class="topbar">
     <div class="pills"><span class="on">Overview</span><span>Pick</span><span>Statistik</span><span>Aturan</span></div>
-    <div class="badge">MODE KERTAS</div>
+    <div class="badge">Mode kertas</div>
   </div>
   <h1>Live Bet v3.1</h1>
-  <p class="lede">Value selektif + model Elo Dixon-Coles · odds 1xbet · database baru mulai 15 Des 2026</p>
+  <p class="lede">Value selektif dengan model Elo Dixon-Coles. Odds 1xbet, database baru mulai 15 Des 2026.</p>
   <section class="cards" id="cards"></section>
   <div class="grid">
     <section class="panel"><h2>Grafik Kumulatif Unit</h2><div class="hint">Profit kertas berjalan sejak pick pertama era v3.1</div><canvas id="chart" width="780" height="230"></canvas></section>
@@ -128,7 +128,7 @@ fetch('data.json').then(r=>r.json()).then(data=>{
   const stake=graded.filter(p=>p.result!=='VOID').length;
   const roi=stake?profit/stake*100:0;
   document.getElementById('sideProfit').textContent=signed(profit);
-  document.getElementById('sideRoi').textContent='ROI '+signed(roi)+'% · '+wins+'W / '+losses+'L';
+  document.getElementById('sideRoi').textContent='ROI '+signed(roi)+'%, '+wins+'W / '+losses+'L';
   const cards=[
     ['Kumulatif Unit',signed(profit),'hero','sejak 15 Des 2026'],
     ['ROI',signed(roi)+'%','dark','dari '+stake+' pick tergrade'],
@@ -148,7 +148,7 @@ fetch('data.json').then(r=>r.json()).then(data=>{
     const label=res==='WIN'?'Win':res==='LOSS'?'Lose':res==='VOID'?'Void':'Menunggu';
     return `<div class="pick"><div class="pick-head"><span class="league">${p.league}</span><span class="result ${cls}">${label}</span></div>
     <div class="match">${p.match}</div><div class="kickoff">Kickoff ${p.kickoff_wib} WIB</div>
-    <div class="odds-row"><span class="chip pick-chip">${p.market} · ${p.pick}</span><span class="chip">Odds <b>${fmt(p.odds,3)}</b></span><span class="chip">Estimasi <b>${fmt(p.est_prob,1)}%</b></span><span class="chip">EV <b>+${fmt(p.ev,1)}%</b></span>${p.profit==null?'':`<span class="chip profit-chip ${p.profit>=0?'pos':'neg'}">${signed(p.profit)} unit</span>`}</div>
+    <div class="odds-row"><span class="chip pick-chip">${p.market}: ${p.pick}</span><span class="chip">Odds <b>${fmt(p.odds,3)}</b></span><span class="chip">Estimasi <b>${fmt(p.est_prob,1)}%</b></span><span class="chip">EV <b>+${fmt(p.ev,1)}%</b></span>${p.profit==null?'':`<span class="chip profit-chip ${p.profit>=0?'pos':'neg'}">${signed(p.profit)} unit</span>`}</div>
     ${p.reason?`<div class="reason">${p.reason}</div>`:''}</div>`;
   };
   const active=picks.filter(p=>!['WIN','LOSS','VOID'].includes(p.result));
@@ -175,3 +175,5 @@ fetch('data.json').then(r=>r.json()).then(data=>{
 </script>
 </body>
 </html>
+
+<style>:focus-visible{outline:2px solid #141414;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
