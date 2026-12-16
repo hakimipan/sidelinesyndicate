@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Bet v3.1 — Sideline Syndicate ROI Engine</title>
+<style>
+:root{--bg:#0b0f17;--panel:#131a29;--panel2:#0f1624;--line:#22304a;--text:#e8eef8;--muted:#8fa3bf;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;--blue:#38bdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+h1{margin:0;font-size:22px;letter-spacing:.4px}h1 span{color:var(--green)}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.badge{background:#132b1c;color:var(--green);border:1px solid #1f4d30;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600}
+main{padding:22px 28px;max-width:1280px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+.card .value{font-size:28px;font-weight:800;margin-top:6px}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:18px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
+.panel h2{margin:0 0 12px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--muted);text-align:left;padding:8px;border-bottom:1px solid var(--line);font-weight:600}
+td{padding:9px 8px;border-bottom:1px solid #1a2740;vertical-align:top}
+.win{color:var(--green);font-weight:700}.loss{color:var(--red);font-weight:700}.void{color:var(--amber);font-weight:700}.wait{color:var(--blue);font-weight:700}
+.reason{color:var(--muted);font-size:12px;max-width:340px}
+ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.75}
+.note{color:var(--muted);font-size:12px;line-height:1.7}
+canvas{width:100%;height:220px}
+footer{color:var(--muted);font-size:12px;padding:0 28px 26px;max-width:1280px;margin:0 auto}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>LIVE BET <span>v3.1</span> — ROI ENGINE</h1>
+    <div class="sub">Value selektif + model Elo Dixon-Coles · database baru mulai 15 Des 2026 · odds 1xbet</div>
+  </div>
+  <div class="badge">MODE KERTAS</div>
+</header>
+<main>
+  <section class="cards" id="cards"></section>
+  <div class="grid">
+    <section class="panel"><h2>Grafik Kumulatif Unit</h2><canvas id="chart" width="760" height="220"></canvas></section>
+    <section class="panel"><h2>Statistik Market</h2><div id="marketStats"></div></section>
+  </div>
+  <section class="panel"><h2>Pick Aktif</h2><div id="active"></div></section>
+  <section class="panel"><h2>Riwayat Pick</h2><div id="history"></div></section>
+  <div class="grid">
+    <section class="panel"><h2>Aturan v3.1</h2>
+      <ul>
+        <li>Maks 3 single per hari, boleh 0. Tanpa parlay.</li>
+        <li>EV estimasi &ge; +5%, margin pasar &le; 6%, odds 1,85–3,50.</li>
+        <li>Pick kandang hanya EV &ge; +8%.</li>
+        <li>Estimasi maks &plusmn;3 poin dari harga pasar.</li>
+        <li>Model Elo + Dixon-Coles: baseline + bendera merah bila beda &gt;10 poin dari pasar.</li>
+      </ul>
+    </section>
+    <section class="panel"><h2>Catatan Jujur Model</h2>
+      <p class="note">Backtest 4.728 laga: pasar penutupan lebih tajam dari model di semua liga; simulasi EV mentah ROI &minus;8,5%. Ketidaksepakatan besar model dengan pasar adalah error model, bukan edge. Target ROI menuju 0 dulu; tidak ada jaminan positif melawan margin bandar.</p>
+      <p class="note" id="zeroDays"></p>
+    </section>
+  </div>
+</main>
+<footer>Database: <code>data.json</code> di repo ini (cermin tab Database_v31 di spreadsheet Live Bet). Diperbarui tiap run analisis 09:00 WIB.</footer>
+<script>
+const fmt=(n,d=2)=>n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const signed=n=>(n>0?'+':'')+fmt(n);
+fetch('data.json').then(r=>r.json()).then(data=>{
+  const picks=data.picks||[];
+  const graded=picks.filter(p=>['WIN','LOSS','VOID'].includes(p.result));
+  const wins=graded.filter(p=>p.result==='WIN').length;
+  const losses=graded.filter(p=>p.result==='LOSS').length;
+  const profit=graded.reduce((s,p)=>s+(p.profit||0),0);
+  const stake=graded.filter(p=>p.result!=='VOID').length;
+  const roi=stake?profit/stake*100:0;
+  const cards=[
+    ['Kumulatif Unit',signed(profit),profit>=0?'pos':'neg'],
+    ['ROI',signed(roi)+'%',roi>=0?'pos':'neg'],
+    ['Rekor',wins+'W / '+losses+'L',''],
+    ['Total Pick',picks.length,''],
+    ['Win Rate',graded.length?fmt(wins/graded.length*100,1)+'%':'-',''],
+    ['Hari Nol Pick',(data.zero_days||[]).length,'']
+  ];
+  document.getElementById('cards').innerHTML=cards.map(c=>
+    `<div class="card"><div class="label">${c[0]}</div><div class="value ${c[2]}">${c[1]}</div></div>`).join('');
+  // market stats
+  const byMarket={};
+  graded.forEach(p=>{const m=p.market;byMarket[m]=byMarket[m]||{n:0,w:0,profit:0};byMarket[m].n++;if(p.result==='WIN')byMarket[m].w++;byMarket[m].profit+=p.profit||0;});
+  document.getElementById('marketStats').innerHTML='<table><tr><th>Market</th><th>Pick</th><th>Menang</th><th>Profit</th></tr>'+
+    Object.entries(byMarket).map(([m,s])=>`<tr><td>${m}</td><td>${s.n}</td><td>${s.w}</td><td class="${s.profit>=0?'pos':'neg'}">${signed(s.profit)}</td></tr>`).join('')+'</table>';
+  const row=p=>`<tr><td>${p.kickoff_wib}</td><td>${p.match}<div class="reason">${p.league}</div></td><td>${p.market} — <b>${p.pick}</b></td><td>${fmt(p.odds,3)}</td><td>${fmt(p.est_prob,1)}%</td><td>+${fmt(p.ev,1)}%</td><td class="${p.result==='WIN'?'win':p.result==='LOSS'?'loss':p.result==='VOID'?'void':'wait'}">${p.result||'MENUNGGU'}</td><td class="${(p.profit||0)>=0?'pos':'neg'}">${p.profit==null?'-':signed(p.profit)}</td><td class="reason">${p.reason||''}</td></tr>`;
+  const head='<table><tr><th>Kickoff WIB</th><th>Pertandingan</th><th>Pick</th><th>Odds</th><th>Estimasi</th><th>EV</th><th>Hasil</th><th>Profit</th><th>Alasan</th></tr>';
+  const active=picks.filter(p=>!['WIN','LOSS','VOID'].includes(p.result));
+  document.getElementById('active').innerHTML=active.length?head+active.map(row).join('')+'</table>':'<p class="note">Tidak ada pick aktif.</p>';
+  document.getElementById('history').innerHTML=graded.length?head+[...graded].reverse().map(row).join('')+'</table>':'<p class="note">Belum ada pick tergrade.</p>';
+  document.getElementById('zeroDays').textContent=(data.zero_days||[]).map(z=>'Hari nol pick '+z.date+': '+z.note).join(' ');
+  // cumulative chart
+  const cv=document.getElementById('chart'),ctx=cv.getContext('2d');
+  let cum=0;const pts=[0];graded.forEach(p=>{cum+=p.profit||0;pts.push(cum);});
+  const min=Math.min(...pts,-0.5),max=Math.max(...pts,0.5),W=cv.width,H=cv.height,pad=28;
+  const X=i=>pad+i*(W-2*pad)/Math.max(pts.length-1,1);
+  const Y=v=>H-pad-(v-min)*(H-2*pad)/(max-min);
+  ctx.strokeStyle='#22304a';ctx.beginPath();ctx.moveTo(pad,Y(0));ctx.lineTo(W-pad,Y(0));ctx.stroke();
+  ctx.strokeStyle='#22c55e';ctx.lineWidth=2.5;ctx.beginPath();
+  pts.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke();
+  ctx.fillStyle='#22c55e';pts.forEach((v,i)=>{ctx.beginPath();ctx.arc(X(i),Y(v),3.5,0,7);ctx.fill();});
+  ctx.fillStyle='#8fa3bf';ctx.font='12px sans-serif';
+  ctx.fillText(signed(max),4,Y(max)+4);ctx.fillText(signed(min),4,Y(min)+4);
+});
+</script>
+</body>
+</html>
