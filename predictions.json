@@ -1,0 +1,381 @@
+{
+ "board_date": "2026-12-19",
+ "history": [],
+ "matches": [
+  {
+   "id": "2026-12-19-sevilla-vs-santander",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-19 20:00",
+   "league": "LaLiga",
+   "home": "Sevilla",
+   "away": "Santander",
+   "source": "model",
+   "prob": {
+    "h": 0.4875,
+    "d": 0.2513,
+    "a": 0.2612
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 1.572,
+    "d": 4.725,
+    "a": 5.96
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-sassuolo-vs-parma",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-19 21:00",
+   "league": "Serie A",
+   "home": "Sassuolo",
+   "away": "Parma",
+   "source": "model",
+   "prob": {
+    "h": 0.4386,
+    "d": 0.2543,
+    "a": 0.3071
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 1.916,
+    "d": 3.85,
+    "a": 4.275
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-leverkusen-vs-ein-frankfurt",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-19 21:30",
+   "league": "Bundesliga",
+   "home": "Leverkusen",
+   "away": "Ein Frankfurt",
+   "source": "model",
+   "prob": {
+    "h": 0.6201,
+    "d": 0.1992,
+    "a": 0.1807
+   },
+   "score_mode": "2-1",
+   "odds": {
+    "h": 1.469,
+    "d": 5.75,
+    "a": 6.21
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-augsburg-vs-paderborn",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-19 21:30",
+   "league": "Bundesliga",
+   "home": "Augsburg",
+   "away": "Paderborn",
+   "source": "model",
+   "prob": {
+    "h": 0.5378,
+    "d": 0.2247,
+    "a": 0.2375
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 1.642,
+    "d": 4.77,
+    "a": 5.08
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-mainz-vs-fc-koln",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-19 21:30",
+   "league": "Bundesliga",
+   "home": "Mainz",
+   "away": "FC Koln",
+   "source": "model",
+   "prob": {
+    "h": 0.4718,
+    "d": 0.2362,
+    "a": 0.292
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.054,
+    "d": 3.945,
+    "a": 3.635
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-elversberg-vs-hamburg",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-19 21:30",
+   "league": "Bundesliga",
+   "home": "Elversberg",
+   "away": "Hamburg",
+   "source": "model",
+   "prob": {
+    "h": 0.5729,
+    "d": 0.211,
+    "a": 0.2162
+   },
+   "score_mode": "2-1",
+   "odds": {
+    "h": 1.806,
+    "d": 4.255,
+    "a": 4.41
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-bournemouth-vs-coventry",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-19 22:00",
+   "league": "Premier League",
+   "home": "Bournemouth",
+   "away": "Coventry",
+   "source": "model",
+   "prob": {
+    "h": 0.645,
+    "d": 0.2163,
+    "a": 0.1388
+   },
+   "score_mode": "2-0",
+   "odds": {
+    "h": 1.427,
+    "d": 5.18,
+    "a": 8.2
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-leeds-vs-fulham",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-19 22:00",
+   "league": "Premier League",
+   "home": "Leeds",
+   "away": "Fulham",
+   "source": "model",
+   "prob": {
+    "h": 0.4949,
+    "d": 0.2801,
+    "a": 0.225
+   },
+   "score_mode": "1-0",
+   "odds": {
+    "h": 1.87,
+    "d": 3.78,
+    "a": 4.625
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-man-city-vs-hull",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-19 22:00",
+   "league": "Premier League",
+   "home": "Man City",
+   "away": "Hull",
+   "source": "model",
+   "prob": {
+    "h": 0.5513,
+    "d": 0.2603,
+    "a": 0.1884
+   },
+   "score_mode": "1-0",
+   "odds": {
+    "h": 1.261,
+    "d": 7.22,
+    "a": 11.9
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-valencia-vs-espanol",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-19 22:15",
+   "league": "LaLiga",
+   "home": "Valencia",
+   "away": "Espanol",
+   "source": "model",
+   "prob": {
+    "h": 0.4499,
+    "d": 0.2857,
+    "a": 0.2644
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.265,
+    "d": 3.485,
+    "a": 3.485
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-excelsior-vs-az-alkmaar",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-19 22:30",
+   "league": "Eredivisie",
+   "home": "Excelsior",
+   "away": "AZ Alkmaar",
+   "source": "model",
+   "prob": {
+    "h": 0.2727,
+    "d": 0.2379,
+    "a": 0.4894
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 4.23,
+    "d": 4.025,
+    "a": 1.796
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-milan-vs-como",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-20 00:00",
+   "league": "Serie A",
+   "home": "Milan",
+   "away": "Como",
+   "source": "model",
+   "prob": {
+    "h": 0.4108,
+    "d": 0.255,
+    "a": 0.3342
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.692,
+    "d": 3.635,
+    "a": 2.712
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-liverpool-vs-tottenham",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-20 00:30",
+   "league": "Premier League",
+   "home": "Liverpool",
+   "away": "Tottenham",
+   "source": "model",
+   "prob": {
+    "h": 0.5663,
+    "d": 0.2531,
+    "a": 0.1806
+   },
+   "score_mode": "1-0",
+   "odds": {
+    "h": 1.9,
+    "d": 4.115,
+    "a": 4.065
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-osasuna-vs-villarreal",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-20 00:30",
+   "league": "LaLiga",
+   "home": "Osasuna",
+   "away": "Villarreal",
+   "source": "model",
+   "prob": {
+    "h": 0.2276,
+    "d": 0.2605,
+    "a": 0.5119
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 3.235,
+    "d": 3.7,
+    "a": 2.292
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-rb-leipzig-vs-dortmund",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-20 00:30",
+   "league": "Bundesliga",
+   "home": "RB Leipzig",
+   "away": "Dortmund",
+   "source": "model",
+   "prob": {
+    "h": 0.3123,
+    "d": 0.2382,
+    "a": 0.4495
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.031,
+    "d": 4.315,
+    "a": 3.43
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-roma-vs-juventus",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-20 02:45",
+   "league": "Serie A",
+   "home": "Roma",
+   "away": "Juventus",
+   "source": "model",
+   "prob": {
+    "h": 0.5666,
+    "d": 0.2248,
+    "a": 0.2086
+   },
+   "score_mode": "1-0",
+   "odds": {
+    "h": 1.981,
+    "d": 3.655,
+    "a": 4.215
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-19-barcelona-vs-sociedad",
+   "date": "2026-12-19",
+   "kickoff_wib": "2026-12-20 03:00",
+   "league": "LaLiga",
+   "home": "Barcelona",
+   "away": "Sociedad",
+   "source": "model",
+   "prob": {
+    "h": 0.8604,
+    "d": 0.1074,
+    "a": 0.0322
+   },
+   "score_mode": "2-0",
+   "odds": {
+    "h": 1.153,
+    "d": 10.4,
+    "a": 19.0
+   },
+   "is_pick": false,
+   "result": null
+  }
+ ],
+ "updated": "2026-12-19T12:38:08+00:00"
+}
