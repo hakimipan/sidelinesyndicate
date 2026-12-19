@@ -3,177 +3,554 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Live Bet v3.1 — Sideline Syndicate ROI Engine</title>
+<title>Live Bet v3.1 — Sideline Syndicate</title>
+<meta name="description" content="Dashboard mode kertas Live Bet v3.1: value selektif dengan model Elo dan Dixon-Coles, database mulai 15 Desember 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f1ea;--panel:#fff;--ink:#141414;--muted:#8a877e;--line:#ece8dd;--yellow:#f5c518;--yellow-soft:#fdeec0;--orange:#ff5a1f;--green:#16a34a;--red:#dc2626}
-*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
-.layout{display:flex;min-height:100vh}
-/* sidebar ala monokrom analitik */
-aside{width:232px;flex:0 0 232px;background:#faf8f2;border-right:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:22px}
-.brand{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.logo{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font-weight:900}
-.brand b{font-size:14px;display:block}.brand span{font-size:11px;color:var(--muted)}
-nav h4{margin:0 0 8px;font-size:11px;letter-spacing:.8px;color:var(--muted);text-transform:uppercase}
-nav a{display:flex;justify-content:space-between;padding:9px 11px;border-radius:10px;color:#444;text-decoration:none;font-size:13.5px;font-weight:500}
-nav a.active{background:#fff;border:1px solid var(--line);color:var(--ink);font-weight:700;}
-.side-card{margin-top:auto;background:var(--ink);color:#fff;border-radius:16px;padding:16px}
-.side-card .label{font-size:11px;color:#bdbab0;letter-spacing:0}
-.side-card .big{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin:6px 0 2px}
-.side-card .sub{font-size:12px;color:#bdbab0}
-main{flex:1;padding:26px 30px;max-width:1240px;margin:0 auto;width:100%}
-/* topbar ala Finexy */
-.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
-.pills{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
-.pills span{padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;color:#555}
-.pills span.on{background:var(--ink);color:#fff}
-.badge{margin-left:auto;border-radius:8px;background:var(--yellow-soft);color:#8a6d00;border:1px solid #f3dd8f;padding:7px 14px;font-size:12px;font-weight:700}
-h1{font-size:30px;margin:14px 0 4px;letter-spacing:-.5px}
-.lede{color:var(--muted);font-size:14px;margin:0 0 22px}
-/* KPI cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
-.card .label{font-size:11px;letter-spacing:.8px;color:var(--muted);text-transform:uppercase;font-weight:700}
-.card .value{font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;margin-top:8px}
-.card .delta{font-size:12px;margin-top:6px;color:var(--muted)}
-.card.hero{background:linear-gradient(135deg,var(--yellow),#ffb800);border:none}
-.card.hero .label,.card.hero .delta{color:#6b5200}
-.card.dark{background:var(--ink);color:#fff;border:none}
-.card.dark .label,.card.dark .delta{color:#bdbab0}
-.pos{color:var(--green)}.neg{color:var(--red)}
-.grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px}
-@media(max-width:980px){.grid{grid-template-columns:1fr}aside{display:none}}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
-.panel h2{margin:0 0 4px;font-size:15px}
-.panel .hint{color:var(--muted);font-size:12px;margin-bottom:14px}
-canvas{width:100%;height:230px}
-/* pick cards ala betting kuning-hitam */
-.pick{border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;background:#fff}
-.pick-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.league{font-size:12px;color:var(--muted);font-weight:600}
-.result{margin-left:auto;padding:5px 14px;border-radius:8px;color:#fff;font-size:12px;font-weight:800;}
-.result.win{background:var(--green)}.result.loss{background:var(--red)}.result.void{background:#a16207}.result.wait{background:var(--ink);color:var(--yellow)}
-.match{font-size:19px;font-weight:800;margin:10px 0 2px}
-.kickoff{color:var(--muted);font-size:12.5px}
-.odds-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.chip{background:#faf8f2;border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:13px}
-.chip b{font-family:'JetBrains Mono',monospace}
-.chip.pick-chip{background:var(--yellow);border-color:var(--yellow);font-weight:800}
-.chip.profit-chip{margin-left:auto;font-family:'JetBrains Mono',monospace;font-weight:700}
-.reason{color:#6b6860;font-size:13px;line-height:1.65;margin-top:12px;background:#fdfaf0;border:1px solid #f6ecd2;border-radius:12px;padding:11px 14px}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{color:var(--muted);text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:0}
-td{padding:11px 8px;border-bottom:1px solid #f3f0e6}
-.mono{font-family:'JetBrains Mono',monospace}
-ul{margin:0;padding-left:18px;color:#55534c;font-size:13.5px;line-height:1.8}
-.note{color:#55534c;font-size:13px;line-height:1.75}
-.empty{color:var(--muted);font-size:13.5px;padding:8px 0}
-footer{color:var(--muted);font-size:12px;padding:6px 0 20px}
+/* hallmark stamp: genre modern-minimal, tone utilitarian, signature angka kumulatif besar di panel kuning datar
+   critique: versi lama kartu KPI seragam + gradasi + kartu-dalam-panel; diganti hierarki asimetris dan baris ledger */
+:root{
+  --bg:#f4f1e8;
+  --panel:#fffdf7;
+  --ink:#16150f;
+  --ink-2:#3d3b32;
+  --muted:#5c594c;
+  --line:#ddd6c4;
+  --line-soft:#eae4d3;
+  --yellow:#f5c518;
+  --yellow-ink:#4a3a00;
+  --green:#14713a;
+  --green-bg:#e2f0e4;
+  --red:#b42318;
+  --red-bg:#f9e3df;
+  --void-ink:#7a5200;
+  --void-bg:#f3e8c8;
+  --focus:#16150f;
+  --font-sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
+  --r-panel:18px;
+  --r-chip:8px;
+  --r-badge:6px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);font-size:16px;line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip-link{position:absolute;left:16px;top:-64px;z-index:20;background:var(--ink);color:var(--panel);padding:10px 16px;border-radius:var(--r-chip);font-weight:700;text-decoration:none;transition:top .15s ease}
+.skip-link:focus{top:12px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- kerangka ---------- */
+.layout{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;max-width:1440px;margin:0 auto}
+main{padding:34px 40px 28px;min-width:0;max-width:1120px;width:100%;margin:0 auto}
+section{scroll-margin-top:24px}
+
+/* ---------- sidebar monokrom ---------- */
+aside{border-right:1px solid var(--line);padding:30px 22px 24px;display:flex;flex-direction:column;gap:34px;background:var(--bg)}
+.wordmark{font-weight:900;font-size:19px;line-height:1.15;letter-spacing:-.02em}
+.wordmark span{display:block;font-weight:600;font-size:13px;color:var(--muted);margin-top:5px;letter-spacing:0}
+aside nav{display:flex;flex-direction:column;gap:2px}
+aside nav p,aside .sys p{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--muted)}
+aside nav a{display:flex;align-items:baseline;gap:10px;padding:9px 10px;margin:0 -10px;border-radius:var(--r-chip);text-decoration:none;font-weight:600;font-size:15px;color:var(--ink-2);transition:background-color .15s ease,color .15s ease}
+aside nav a .idx{font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--muted)}
+aside nav a:hover{background:var(--panel);color:var(--ink)}
+aside nav a[aria-current="true"]{background:var(--ink);color:var(--panel)}
+aside nav a[aria-current="true"] .idx{color:var(--yellow)}
+aside .sys ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--ink-2)}
+aside .sys li{padding-bottom:8px;border-bottom:1px solid var(--line-soft)}
+aside .sys li:last-child{border-bottom:0;padding-bottom:0}
+.side-foot{margin-top:auto;font-size:13px;color:var(--muted);line-height:1.6}
+.side-foot strong{color:var(--ink)}
+
+/* ---------- topbar mobile ---------- */
+.topbar{display:none}
+
+/* ---------- kepala halaman ---------- */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+h1{font-size:clamp(34px,4.5vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:900;margin:0;overflow-wrap:break-word}
+.lede{margin:10px 0 0;color:var(--ink-2);font-size:16px;max-width:56ch}
+.mode{flex:0 0 auto;background:var(--ink);color:var(--yellow);font-weight:700;font-size:13px;padding:8px 14px;border-radius:var(--r-badge)}
+
+/* ---------- status muat / galat ---------- */
+.state{border:1px solid var(--line);background:var(--panel);border-radius:var(--r-panel);padding:26px;margin-bottom:22px}
+.state h2{margin:0 0 6px;font-size:19px}
+.state p{margin:0;color:var(--ink-2);max-width:60ch}
+.state button{margin-top:16px;background:var(--ink);color:var(--panel);border:0;border-radius:var(--r-chip);padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;transition:opacity .15s ease}
+.state button:hover{opacity:.85}
+[hidden]{display:none!important}
+
+/* ---------- KPI asimetris ---------- */
+.kpi{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.kpi-main{background:var(--yellow);border-radius:var(--r-panel);padding:28px 30px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.kpi-main .label{font-size:14px;font-weight:700;color:var(--yellow-ink)}
+.kpi-main .value{font-family:var(--font-mono);font-weight:600;font-size:clamp(56px,7vw,84px);line-height:1;letter-spacing:-.04em}
+.kpi-main .value small{font-size:.32em;letter-spacing:0;font-weight:500}
+.kpi-main .delta{font-size:14px;color:var(--yellow-ink);font-weight:600}
+.kpi-side{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-panel);padding:8px 24px}
+.kpi-side dl{margin:0}
+.kpi-side .row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line-soft)}
+.kpi-side .row:last-child{border-bottom:0}
+.kpi-side dt{font-size:14px;color:var(--muted);font-weight:600}
+.kpi-side dd{margin:0;font-family:var(--font-mono);font-weight:600;font-size:21px;text-align:right}
+.kpi-side dd small{display:block;font-family:var(--font-sans);font-size:12px;font-weight:600;color:var(--muted)}
+
+/* ---------- panel grafik dan market ---------- */
+.duo{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px;margin-bottom:44px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-panel);padding:24px 26px;min-width:0}
+.panel h2,.ledger h2,.duo-text h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.hint{margin:5px 0 18px;color:var(--muted);font-size:14px}
+.chart-wrap{position:relative}
+canvas{display:block;width:100%;height:250px}
+figcaption{margin-top:12px;font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:320px;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:700;color:var(--muted);padding:0 10px 10px 0;border-bottom:1px solid var(--line)}
+td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line-soft);vertical-align:baseline}
+tbody tr:last-child td{border-bottom:0}
+th.num,td.num{text-align:right;padding-right:0}
+.mono{font-family:var(--font-mono);font-weight:600}
+.pos{color:var(--green)}
+.neg{color:var(--red)}
+
+/* ---------- ledger pick ---------- */
+.ledger{margin-bottom:44px}
+.ledger .hint{margin-bottom:6px}
+.pick{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:8px 22px;padding:24px 4px;border-bottom:1px solid var(--line);align-items:start}
+.pick:first-of-type{border-top:1px solid var(--line)}
+.result{justify-self:start;font-size:13px;font-weight:800;padding:5px 12px;border-radius:var(--r-badge);margin-top:3px}
+.result.win{background:var(--green-bg);color:var(--green)}
+.result.loss{background:var(--red-bg);color:var(--red)}
+.result.void{background:var(--void-bg);color:var(--void-ink)}
+.result.wait{background:var(--ink);color:var(--yellow)}
+.pick .league{font-size:13px;font-weight:700;color:var(--muted)}
+.pick h3{margin:3px 0 4px;font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.25;overflow-wrap:break-word}
+.pick .kickoff{font-size:14px;color:var(--muted)}
+.pick .facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:14px;font-size:14px;color:var(--ink-2)}
+.pick .facts b{font-family:var(--font-mono);font-weight:600;color:var(--ink)}
+.pick .facts .chosen{background:var(--yellow);color:var(--ink);font-weight:800;padding:3px 10px;border-radius:var(--r-chip);margin:-3px 0}
+.pick .reason{margin:13px 0 0;color:var(--ink-2);font-size:15px;line-height:1.65;max-width:68ch}
+.pick .profit{font-family:var(--font-mono);font-weight:600;font-size:24px;text-align:right;white-space:nowrap}
+.pick .profit small{display:block;font-family:var(--font-sans);font-size:12px;font-weight:600;color:var(--muted)}
+.empty{padding:22px 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink-2)}
+
+/* ---------- teks aturan dan catatan ---------- */
+.duo-text{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 44px;margin-bottom:36px}
+.duo-text ol{margin:16px 0 0;padding:0;list-style:none;counter-reset:rule}
+.duo-text ol li{counter-increment:rule;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line-soft);color:var(--ink-2);font-size:15px;line-height:1.6}
+.duo-text ol li:last-child{border-bottom:0}
+.duo-text ol li::before{content:counter(rule,decimal-leading-zero);font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--muted);padding-top:3px}
+.note{margin:16px 0 0;color:var(--ink-2);font-size:15px;line-height:1.7;max-width:62ch}
+.note + .note{margin-top:12px}
+footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;line-height:1.65}
+footer code{font-family:var(--font-mono);font-size:12px}
+
+/* ---------- responsif ---------- */
+@media (max-width:1020px){
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .duo-text{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  aside{display:none}
+  main{padding:0 18px 26px}
+  .topbar{display:block;position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -18px 24px;padding:14px 18px 10px}
+  .topbar .wordmark{font-size:17px}
+  .topbar .wordmark span{display:inline;margin:0 0 0 8px;font-size:13px}
+  .topbar nav{display:flex;gap:6px;margin-top:12px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .topbar nav a{flex:0 0 auto;text-decoration:none;font-weight:700;font-size:14px;color:var(--ink-2);background:var(--panel);border:1px solid var(--line);border-radius:var(--r-chip);padding:8px 14px;transition:background-color .15s ease,color .15s ease}
+  .topbar nav a[aria-current="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+  section{scroll-margin-top:118px}
+  .page-head{margin-bottom:22px}
+  .kpi{grid-template-columns:minmax(0,1fr)}
+  .kpi-main{padding:24px 22px 20px;gap:18px}
+  .panel{padding:20px 18px}
+  canvas{height:215px}
+  .pick{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:20px 2px}
+  .pick .result{grid-column:1}
+  .pick .profit{grid-column:2;grid-row:1;font-size:20px}
+  .pick .body{grid-column:1 / -1}
+  .pick h3{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#konten">Lewati ke konten utama</a>
 <div class="layout">
-<aside>
-  <div class="brand"><div class="logo">S</div><div><b>Sideline Syndicate</b><span>Live Bet v3.1, ROI Engine</span></div></div>
-  <nav><h4>Menu</h4>
-    <a class="active" href="#">Dashboard</a><a href="#aktif">Pick Aktif</a><a href="#riwayat">Riwayat Pick</a><a href="#aturan">Aturan v3.1</a>
-  </nav>
-  <nav><h4>Sistem</h4>
-    <a href="#">Value Selektif</a><a href="#">Model Elo + Dixon-Coles</a><a href="#">Mode Kertas</a>
-  </nav>
-  <div class="side-card"><div class="label">Kumulatif Unit</div><div class="big" id="sideProfit">—</div><div class="sub" id="sideRoi">database baru sejak 15 Des 2026</div></div>
-</aside>
-<main>
-  <div class="topbar">
-    <div class="pills"><span class="on">Overview</span><span>Pick</span><span>Statistik</span><span>Aturan</span></div>
-    <div class="badge">Mode kertas</div>
-  </div>
-  <h1>Live Bet v3.1</h1>
-  <p class="lede">Value selektif dengan model Elo Dixon-Coles. Odds 1xbet, database baru mulai 15 Des 2026.</p>
-  <section class="cards" id="cards"></section>
-  <div class="grid">
-    <section class="panel"><h2>Grafik Kumulatif Unit</h2><div class="hint">Profit kertas berjalan sejak pick pertama era v3.1</div><canvas id="chart" width="780" height="230"></canvas></section>
-    <section class="panel"><h2>Statistik Market</h2><div class="hint">Performa per jenis market</div><div id="marketStats"></div></section>
-  </div>
-  <section class="panel" id="aktif"><h2>Pick Aktif</h2><div class="hint">Menunggu kickoff / hasil</div><div id="active"></div></section>
-  <section class="panel" id="riwayat"><h2>Riwayat Pick</h2><div class="hint">Sudah tergrade, terbaru di atas</div><div id="history"></div></section>
-  <div class="grid">
-    <section class="panel" id="aturan"><h2>Aturan v3.1</h2>
+
+  <aside>
+    <div class="wordmark">Sideline Syndicate<span>Live Bet v3.1, ROI Engine</span></div>
+    <nav aria-label="Navigasi utama">
+      <p>Menu</p>
+      <a href="#ringkasan" data-nav="ringkasan"><span class="idx">01</span>Ringkasan</a>
+      <a href="#aktif" data-nav="aktif"><span class="idx">02</span>Pick aktif</a>
+      <a href="#riwayat" data-nav="riwayat"><span class="idx">03</span>Riwayat pick</a>
+      <a href="#aturan" data-nav="aturan"><span class="idx">04</span>Aturan v3.1</a>
+    </nav>
+    <div class="sys">
+      <p>Sistem</p>
       <ul>
-        <li>Maks 3 single per hari, boleh 0. Tanpa parlay.</li>
-        <li>EV estimasi &ge; +5%, margin pasar &le; 6%, odds 1,85–3,50.</li>
-        <li>Pick kandang hanya EV &ge; +8%.</li>
-        <li>Estimasi maks &plusmn;3 poin dari harga pasar.</li>
-        <li>Model Elo + Dixon-Coles: baseline + bendera merah bila beda &gt;10 poin dari pasar.</li>
+        <li>Value selektif, tanpa parlay</li>
+        <li>Model Elo dan Dixon-Coles</li>
+        <li>Odds 1xbet, stake flat 1 unit</li>
       </ul>
-    </section>
-    <section class="panel"><h2>Catatan Jujur Model</h2>
-      <p class="note">Backtest 4.728 laga: pasar penutupan lebih tajam dari model di semua liga; simulasi EV mentah ROI &minus;8,5%. Ketidaksepakatan besar model dengan pasar adalah error model, bukan edge. Target ROI menuju 0 dulu; tidak ada jaminan positif melawan margin bandar.</p>
-      <p class="note" id="zeroDays"></p>
-    </section>
-  </div>
-  <footer>Database: <code>data.json</code> di repo ini (cermin tab Database_v31 di spreadsheet Live Bet). Diperbarui tiap run analisis 09:00 WIB.</footer>
-</main>
+    </div>
+    <p class="side-foot"><strong>Mode kertas.</strong><br>Database baru mulai 15 Des 2026. Era sebelum v3.1 tidak dihitung di sini.</p>
+  </aside>
+
+  <main id="konten">
+    <header class="topbar">
+      <div class="wordmark">Sideline Syndicate<span>Live Bet v3.1</span></div>
+      <nav aria-label="Navigasi utama">
+        <a href="#ringkasan" data-nav="ringkasan">Ringkasan</a>
+        <a href="#aktif" data-nav="aktif">Pick aktif</a>
+        <a href="#riwayat" data-nav="riwayat">Riwayat</a>
+        <a href="#aturan" data-nav="aturan">Aturan</a>
+      </nav>
+    </header>
+
+    <div class="page-head">
+      <div>
+        <h1>Live Bet v3.1</h1>
+        <p class="lede">Pick value selektif dengan baseline model Elo dan Dixon-Coles. Maksimal tiga single per hari, dan nol pick adalah hasil yang sah bila tidak ada edge.</p>
+      </div>
+      <span class="mode">Mode kertas</span>
+    </div>
+
+    <div class="state" id="stateLoading" role="status">
+      <h2>Memuat data</h2>
+      <p>Membaca database pick dari <code>data.json</code>.</p>
+    </div>
+    <div class="state" id="stateError" role="alert" hidden>
+      <h2>Data gagal dimuat</h2>
+      <p id="stateErrorText">Database pick tidak bisa dibaca. Angka di halaman ini tidak ditampilkan supaya tidak ada data karangan.</p>
+      <button type="button" id="retryBtn">Muat ulang data</button>
+    </div>
+
+    <div id="dashboard" hidden>
+      <section id="ringkasan" aria-label="Ringkasan performa">
+        <div class="kpi">
+          <div class="kpi-main">
+            <div class="label">Kumulatif unit sejak 15 Des 2026</div>
+            <div class="value" id="kpiProfit">—</div>
+            <div class="delta" id="kpiProfitDelta"></div>
+          </div>
+          <div class="kpi-side">
+            <dl id="kpiSide"></dl>
+          </div>
+        </div>
+
+        <div class="duo">
+          <section class="panel" aria-labelledby="chartTitle">
+            <h2 id="chartTitle">Kumulatif unit per pick</h2>
+            <p class="hint">Profit kertas berjalan, urut dari pick tergrade pertama.</p>
+            <figure class="chart-wrap" style="margin:0">
+              <canvas id="chart" role="img" aria-label="Grafik garis kumulatif unit"></canvas>
+              <figcaption id="chartCaption"></figcaption>
+            </figure>
+          </section>
+          <section class="panel" aria-labelledby="marketTitle">
+            <h2 id="marketTitle">Statistik market</h2>
+            <p class="hint">Hanya pick yang sudah tergrade.</p>
+            <div class="table-wrap" id="marketStats"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="ledger" id="aktif" aria-labelledby="aktifTitle">
+        <h2 id="aktifTitle">Pick aktif</h2>
+        <p class="hint">Sudah terbit, menunggu kickoff atau hasil akhir.</p>
+        <div id="active"></div>
+      </section>
+
+      <section class="ledger" id="riwayat" aria-labelledby="riwayatTitle">
+        <h2 id="riwayatTitle">Riwayat pick</h2>
+        <p class="hint">Sudah tergrade, yang terbaru di atas.</p>
+        <div id="history"></div>
+      </section>
+    </div>
+
+    <div class="duo-text">
+      <section id="aturan" aria-labelledby="aturanTitle">
+        <h2 id="aturanTitle">Aturan v3.1</h2>
+        <ol>
+          <li>Maksimal 3 single per hari, boleh 0. Parlay dihentikan total.</li>
+          <li>EV estimasi minimal +5%, margin pasar maksimal 6%, odds 1,85 sampai 3,50.</li>
+          <li>Pick kandang hanya bila EV minimal +8%.</li>
+          <li>Estimasi probabilitas maksimal 3 poin persen dari harga pasar.</li>
+          <li>Model Elo dan Dixon-Coles jadi baseline. Beda lebih dari 10 poin dari pasar berarti sisi itu tidak dipick.</li>
+        </ol>
+      </section>
+      <section aria-labelledby="catatanTitle">
+        <h2 id="catatanTitle">Catatan jujur model</h2>
+        <p class="note">Backtest 4.728 laga menunjukkan pasar penutupan lebih tajam dari model di semua liga, dan simulasi EV mentah menghasilkan ROI −8,5%. Ketidaksepakatan besar model dengan pasar adalah error model, bukan edge.</p>
+        <p class="note">Targetnya ROI menuju nol dulu. Tidak ada jaminan positif melawan margin bandar.</p>
+        <p class="note" id="zeroDays"></p>
+      </section>
+    </div>
+
+    <footer>
+      Database halaman ini adalah <code>data.json</code> di repo yang sama, cermin tab Database_v31 di spreadsheet Live Bet. Diperbarui tiap run analisis pukul 09.00 WIB.
+    </footer>
+  </main>
 </div>
+
 <script>
-const fmt=(n,d=2)=>n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
-const signed=n=>(n>0?'+':'')+fmt(n);
-fetch('data.json').then(r=>r.json()).then(data=>{
-  const picks=data.picks||[];
-  const graded=picks.filter(p=>['WIN','LOSS','VOID'].includes(p.result));
-  const wins=graded.filter(p=>p.result==='WIN').length;
-  const losses=graded.filter(p=>p.result==='LOSS').length;
-  const profit=graded.reduce((s,p)=>s+(p.profit||0),0);
-  const stake=graded.filter(p=>p.result!=='VOID').length;
-  const roi=stake?profit/stake*100:0;
-  document.getElementById('sideProfit').textContent=signed(profit);
-  document.getElementById('sideRoi').textContent='ROI '+signed(roi)+'%, '+wins+'W / '+losses+'L';
-  const cards=[
-    ['Kumulatif Unit',signed(profit),'hero','sejak 15 Des 2026'],
-    ['ROI',signed(roi)+'%','dark','dari '+stake+' pick tergrade'],
-    ['Rekor',wins+'W / '+losses+'L','','win rate '+(graded.length?fmt(wins/graded.length*100,1)+'%':'-')],
-    ['Total Pick',picks.length,'','maks 3 per hari, boleh 0'],
-    ['Hari Nol Pick',(data.zero_days||[]).length,'','diam saat tidak ada edge']
+"use strict";
+const $ = (id) => document.getElementById(id);
+const fmt = (n, d = 2) => Number(n).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+const signed = (n, d = 2) => (n > 0 ? "+" : "") + fmt(n, d);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+function formatKickoff(raw) {
+  const m = String(raw || "").match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  if (!m) return esc(raw || "waktu tidak tercatat");
+  const [, y, mo, d, hh, mm] = m;
+  return `${Number(d)} ${MONTHS[Number(mo) - 1]} ${y}, ${hh}.${mm} WIB`;
+}
+function formatDate(raw) {
+  const m = String(raw || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return esc(raw || "");
+  return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+}
+
+let chartPoints = [];
+
+function drawChart() {
+  const cv = $("chart");
+  if (!cv || !chartPoints.length) return;
+  const css = getComputedStyle(document.documentElement);
+  const ink = css.getPropertyValue("--ink").trim();
+  const line = css.getPropertyValue("--line").trim();
+  const muted = css.getPropertyValue("--muted").trim();
+  const yellow = css.getPropertyValue("--yellow").trim();
+  const fontMono = css.getPropertyValue("--font-mono").trim();
+
+  const rect = cv.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = Math.max(rect.width, 200);
+  const H = Math.max(rect.height, 160);
+  cv.width = Math.round(W * dpr);
+  cv.height = Math.round(H * dpr);
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  const pts = chartPoints;
+  const rawMin = Math.min(...pts, 0);
+  const rawMax = Math.max(...pts, 0);
+  const span = Math.max(rawMax - rawMin, 1);
+  const min = rawMin - span * 0.18;
+  const max = rawMax + span * 0.18;
+  const padL = 52, padR = 18, padT = 26, padB = 30;
+  const X = (i) => padL + (pts.length === 1 ? (W - padL - padR) / 2 : (i * (W - padL - padR)) / (pts.length - 1));
+  const Y = (v) => padT + ((max - v) * (H - padT - padB)) / (max - min);
+
+  ctx.font = `12px ${fontMono}`;
+  ctx.textBaseline = "middle";
+  // garis bantu + label sumbu y, empat tingkat
+  for (let i = 0; i <= 3; i++) {
+    const v = min + ((max - min) * i) / 3;
+    const y = Y(v);
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillStyle = muted;
+    ctx.textAlign = "right";
+    ctx.fillText(signed(v, 1), padL - 8, y);
+  }
+  // garis nol
+  ctx.strokeStyle = ink;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(padL, Y(0)); ctx.lineTo(W - padR, Y(0)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = muted;
+  ctx.textAlign = "left";
+  ctx.fillText("0", padL + 2, Y(0) - 10);
+
+  // garis kumulatif
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 2.5;
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  pts.forEach((v, i) => (i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v))));
+  ctx.stroke();
+
+  // titik + label nilai tiap titik
+  pts.forEach((v, i) => {
+    ctx.beginPath();
+    ctx.arc(X(i), Y(v), 5.5, 0, Math.PI * 2);
+    ctx.fillStyle = yellow;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = ink;
+    ctx.stroke();
+    const label = signed(v);
+    ctx.font = `600 12px ${fontMono}`;
+    const w = ctx.measureText(label).width;
+    let lx = X(i) - w / 2;
+    lx = Math.max(padL, Math.min(lx, W - padR - w));
+    const above = i === 0 || v >= pts[i - 1];
+    const ly = above ? Y(v) - 18 : Y(v) + 18;
+    ctx.fillStyle = ink;
+    ctx.textAlign = "left";
+    ctx.fillText(label, lx, ly);
+  });
+
+  // label sumbu x: nomor pick
+  ctx.font = `12px ${fontMono}`;
+  ctx.fillStyle = muted;
+  ctx.textAlign = "center";
+  pts.forEach((v, i) => {
+    if (pts.length > 14 && i % Math.ceil(pts.length / 12) !== 0 && i !== pts.length - 1) return;
+    ctx.fillText(i === 0 ? "awal" : String(i), X(i), H - 12);
+  });
+}
+
+function pickArticle(p) {
+  const res = String(p.result || "").toUpperCase();
+  const cls = res === "WIN" ? "win" : res === "LOSS" ? "loss" : res === "VOID" ? "void" : "wait";
+  const label = res === "WIN" ? "Win" : res === "LOSS" ? "Lose" : res === "VOID" ? "Void" : "Menunggu";
+  const profit = p.profit == null ? "" :
+    `<div class="profit ${p.profit >= 0 ? "pos" : "neg"}">${signed(p.profit)}<small>unit</small></div>`;
+  return `<article class="pick">
+    <span class="result ${cls}">${label}</span>
+    <div class="body">
+      <div class="league">${esc(p.league)}</div>
+      <h3>${esc(p.match)}</h3>
+      <div class="kickoff">Kickoff ${formatKickoff(p.kickoff_wib)}</div>
+      <div class="facts">
+        <span class="chosen">${esc(p.market)}: ${esc(p.pick)}</span>
+        <span>Odds <b>${fmt(p.odds, 3)}</b></span>
+        <span>Estimasi <b>${fmt(p.est_prob, 1)}%</b></span>
+        <span>EV <b>${signed(p.ev, 1)}%</b></span>
+      </div>
+      ${p.reason ? `<p class="reason">${esc(p.reason)}</p>` : ""}
+    </div>
+    ${profit}
+  </article>`;
+}
+
+function render(data) {
+  const picks = Array.isArray(data.picks) ? data.picks : [];
+  const zeroDays = Array.isArray(data.zero_days) ? data.zero_days : [];
+  const graded = picks.filter((p) => ["WIN", "LOSS", "VOID"].includes(String(p.result || "").toUpperCase()));
+  const active = picks.filter((p) => !graded.includes(p));
+  const wins = graded.filter((p) => p.result === "WIN").length;
+  const losses = graded.filter((p) => p.result === "LOSS").length;
+  const voids = graded.filter((p) => p.result === "VOID").length;
+  const profit = graded.reduce((s, p) => s + (Number(p.profit) || 0), 0);
+  const stake = graded.length - voids;
+  const roi = stake ? (profit / stake) * 100 : 0;
+
+  $("kpiProfit").innerHTML = `${signed(profit)} <small>unit</small>`;
+  $("kpiProfitDelta").textContent = graded.length
+    ? `Dari ${stake} pick tergrade${voids ? ` dan ${voids} void` : ""}. Stake flat 1 unit per pick.`
+    : "Belum ada pick tergrade di era v3.1.";
+
+  const rows = [
+    ["ROI", stake ? `${signed(roi, 1)}%` : "—", stake ? `dari ${stake} unit dipertaruhkan` : "belum ada stake"],
+    ["Rekor", `${wins}W / ${losses}L`, voids ? `${voids} void` : "tanpa void"],
+    ["Win rate", graded.length ? `${fmt((wins / graded.length) * 100, 1)}%` : "—", "dari pick tergrade"],
+    ["Total pick", String(picks.length), active.length ? `${active.length} masih aktif` : "tidak ada yang aktif"],
+    ["Hari nol pick", String(zeroDays.length), "diam saat tidak ada edge"],
   ];
-  document.getElementById('cards').innerHTML=cards.map(c=>
-    `<div class="card ${c[2]}"><div class="label">${c[0]}</div><div class="value">${c[1]}</div><div class="delta">${c[3]}</div></div>`).join('');
-  const byMarket={};
-  graded.forEach(p=>{const m=p.market;byMarket[m]=byMarket[m]||{n:0,w:0,profit:0};byMarket[m].n++;if(p.result==='WIN')byMarket[m].w++;byMarket[m].profit+=p.profit||0;});
-  document.getElementById('marketStats').innerHTML='<table><tr><th>Market</th><th>Pick</th><th>Menang</th><th>Profit</th></tr>'+
-    Object.entries(byMarket).map(([m,s])=>`<tr><td>${m}</td><td class="mono">${s.n}</td><td class="mono">${s.w}</td><td class="mono ${s.profit>=0?'pos':'neg'}">${signed(s.profit)}</td></tr>`).join('')+'</table>';
-  const card=p=>{
-    const res=p.result||'MENUNGGU';
-    const cls=res==='WIN'?'win':res==='LOSS'?'loss':res==='VOID'?'void':'wait';
-    const label=res==='WIN'?'Win':res==='LOSS'?'Lose':res==='VOID'?'Void':'Menunggu';
-    return `<div class="pick"><div class="pick-head"><span class="league">${p.league}</span><span class="result ${cls}">${label}</span></div>
-    <div class="match">${p.match}</div><div class="kickoff">Kickoff ${p.kickoff_wib} WIB</div>
-    <div class="odds-row"><span class="chip pick-chip">${p.market}: ${p.pick}</span><span class="chip">Odds <b>${fmt(p.odds,3)}</b></span><span class="chip">Estimasi <b>${fmt(p.est_prob,1)}%</b></span><span class="chip">EV <b>+${fmt(p.ev,1)}%</b></span>${p.profit==null?'':`<span class="chip profit-chip ${p.profit>=0?'pos':'neg'}">${signed(p.profit)} unit</span>`}</div>
-    ${p.reason?`<div class="reason">${p.reason}</div>`:''}</div>`;
-  };
-  const active=picks.filter(p=>!['WIN','LOSS','VOID'].includes(p.result));
-  document.getElementById('active').innerHTML=active.length?active.map(card).join(''):'<div class="empty">Tidak ada pick aktif.</div>';
-  document.getElementById('history').innerHTML=graded.length?[...graded].reverse().map(card).join(''):'<div class="empty">Belum ada pick tergrade.</div>';
-  document.getElementById('zeroDays').textContent=(data.zero_days||[]).map(z=>'Hari nol pick '+z.date+': '+z.note).join(' ');
-  const cv=document.getElementById('chart'),ctx=cv.getContext('2d');
-  let cum=0;const pts=[0];graded.forEach(p=>{cum+=p.profit||0;pts.push(cum);});
-  const min=Math.min(...pts,-0.5),max=Math.max(...pts,0.5),W=cv.width,H=cv.height,pad=34;
-  const X=i=>pad+i*(W-2*pad)/Math.max(pts.length-1,1);
-  const Y=v=>H-pad-(v-min)*(H-2*pad)/(max-min);
-  ctx.strokeStyle='#ece8dd';ctx.lineWidth=1;
-  for(let i=0;i<=4;i++){const y=pad+i*(H-2*pad)/4;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke();}
-  ctx.strokeStyle='#141414';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(pad,Y(0));ctx.lineTo(W-pad,Y(0));ctx.stroke();ctx.setLineDash([]);
-  const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'rgba(245,197,24,.45)');grad.addColorStop(1,'rgba(245,197,24,0)');
-  ctx.beginPath();pts.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));
-  ctx.lineTo(X(pts.length-1),Y(min));ctx.lineTo(X(0),Y(min));ctx.closePath();ctx.fillStyle=grad;ctx.fill();
-  ctx.strokeStyle='#141414';ctx.lineWidth=2.5;ctx.beginPath();
-  pts.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke();
-  pts.forEach((v,i)=>{ctx.beginPath();ctx.arc(X(i),Y(v),5,0,7);ctx.fillStyle='#f5c518';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#141414';ctx.stroke();});
-  ctx.fillStyle='#8a877e';ctx.font='12px JetBrains Mono, monospace';
-  ctx.fillText(signed(max),2,Y(max)+4);ctx.fillText(signed(min),2,Y(min)+4);
+  $("kpiSide").innerHTML = rows.map(([k, v, sub]) =>
+    `<div class="row"><dt>${k}</dt><dd>${v}<small>${sub}</small></dd></div>`).join("");
+
+  // statistik market
+  const byMarket = new Map();
+  graded.forEach((p) => {
+    const m = p.market || "Tanpa market";
+    const s = byMarket.get(m) || { n: 0, w: 0, profit: 0 };
+    s.n += 1;
+    if (p.result === "WIN") s.w += 1;
+    s.profit += Number(p.profit) || 0;
+    byMarket.set(m, s);
+  });
+  $("marketStats").innerHTML = byMarket.size
+    ? `<table>
+        <thead><tr><th scope="col">Market</th><th scope="col" class="num">Pick</th><th scope="col" class="num">Menang</th><th scope="col" class="num">Profit</th></tr></thead>
+        <tbody>${[...byMarket.entries()].map(([m, s]) =>
+          `<tr><td>${esc(m)}</td><td class="num mono">${s.n}</td><td class="num mono">${s.w}</td><td class="num mono ${s.profit >= 0 ? "pos" : "neg"}">${signed(s.profit)}</td></tr>`).join("")}
+        </tbody></table>`
+    : `<p class="empty">Belum ada pick tergrade.</p>`;
+
+  $("active").innerHTML = active.length ? active.map(pickArticle).join("") :
+    `<p class="empty">Tidak ada pick aktif. Pick berikutnya terbit pada run analisis pukul 09.00 WIB bila ada yang lolos filter.</p>`;
+  $("history").innerHTML = graded.length ? [...graded].reverse().map(pickArticle).join("") :
+    `<p class="empty">Belum ada pick tergrade di era v3.1.</p>`;
+
+  $("zeroDays").textContent = zeroDays.length
+    ? zeroDays.map((z) => `Hari nol pick ${formatDate(z.date)}: ${z.note || ""}`).join(" ")
+    : "";
+
+  let cum = 0;
+  chartPoints = [0, ...graded.map((p) => (cum += Number(p.profit) || 0))];
+  $("chart").setAttribute("aria-label",
+    `Grafik garis kumulatif unit. Mulai dari 0, berakhir di ${signed(profit)} unit setelah ${graded.length} pick tergrade.`);
+  $("chartCaption").textContent = graded.length
+    ? `Titik terakhir ${signed(profit)} unit setelah ${graded.length} pick tergrade. Angka di sumbu bawah adalah urutan pick.`
+    : "Belum ada pick tergrade, grafik masih di titik awal 0 unit.";
+
+  $("stateLoading").hidden = true;
+  $("stateError").hidden = true;
+  $("dashboard").hidden = false;
+  drawChart();
+}
+
+async function load() {
+  $("stateLoading").hidden = false;
+  $("stateError").hidden = true;
+  try {
+    const res = await fetch("data.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    render(await res.json());
+  } catch (err) {
+    $("stateLoading").hidden = true;
+    $("dashboard").hidden = true;
+    $("stateErrorText").textContent =
+      `Database pick tidak bisa dibaca (${err.message}). Angka tidak ditampilkan supaya tidak ada data karangan. Periksa koneksi lalu muat ulang.`;
+    $("stateError").hidden = false;
+  }
+}
+$("retryBtn").addEventListener("click", load);
+
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(drawChart, 120);
 });
+if ("ResizeObserver" in window) {
+  let first = true;
+  new ResizeObserver(() => { if (!first) drawChart(); first = false; }).observe($("chart"));
+}
+
+// tandai nav aktif mengikuti section yang terlihat
+const navLinks = document.querySelectorAll("[data-nav]");
+const sections = ["ringkasan", "aktif", "riwayat", "aturan"].map($).filter(Boolean);
+if ("IntersectionObserver" in window && sections.length) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      navLinks.forEach((a) => {
+        if (a.dataset.nav === e.target.id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    });
+  }, { rootMargin: "-30% 0px -55% 0px" });
+  sections.forEach((s) => io.observe(s));
+}
+
+load();
 </script>
 </body>
 </html>
-
-<style>:focus-visible{outline:2px solid #141414;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>

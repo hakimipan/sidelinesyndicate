@@ -3,8 +3,53 @@
   "mode": "kertas",
   "started": "2026-12-15",
   "picks": [
-    {"id":1,"date":"2026-12-16","kickoff_wib":"2026-12-16 01:00","match":"Zamora CF vs Real Betis Seville","league":"Spain - Copa del Rey","market":"Double Chance","pick":"1X","odds":3.125,"est_prob":34.0,"ev":6.3,"result":"LOSS","profit":-1.0,"reason":"Betis absen Antony/Ceballos/Lo Celso/Fornals/Valentin Gomez + rotasi cup; estimasi dibatasi devig+3 poin."},
-    {"id":2,"date":"2026-12-16","kickoff_wib":"2026-12-16 03:00","match":"Antequera CF vs Villarreal CF","league":"Spain - Copa del Rey","market":"Double Chance","pick":"1X","odds":2.98,"est_prob":35.5,"ev":5.8,"result":"WIN","profit":1.98,"reason":"Villarreal absen Diatta/Buchanan/Saliba + rotasi cup; seri 1-1; estimasi dibatasi devig+3 poin."}
+    {
+      "id": 1,
+      "date": "2026-12-16",
+      "kickoff_wib": "2026-12-16 01:00",
+      "match": "Zamora CF vs Real Betis Seville",
+      "league": "Spain - Copa del Rey",
+      "market": "Double Chance",
+      "pick": "1X",
+      "odds": 3.125,
+      "est_prob": 34.0,
+      "ev": 6.3,
+      "result": "LOSS",
+      "profit": -1.0,
+      "reason": "Betis absen Antony/Ceballos/Lo Celso/Fornals/Valentin Gomez + rotasi cup; estimasi dibatasi devig+3 poin."
+    },
+    {
+      "id": 2,
+      "date": "2026-12-16",
+      "kickoff_wib": "2026-12-16 03:00",
+      "match": "Antequera CF vs Villarreal CF",
+      "league": "Spain - Copa del Rey",
+      "market": "Double Chance",
+      "pick": "1X",
+      "odds": 2.98,
+      "est_prob": 35.5,
+      "ev": 5.8,
+      "result": "WIN",
+      "profit": 1.98,
+      "reason": "Villarreal absen Diatta/Buchanan/Saliba + rotasi cup; seri 1-1; estimasi dibatasi devig+3 poin."
+    }
   ],
-  "zero_days": [{"date":"2026-12-16","note":"Semua kandidat gugur filter v3.1 / bendera merah model."}]
+  "zero_days": [
+    {
+      "date": "2026-12-16",
+      "note": "Semua kandidat gugur filter v3.1 / bendera merah model."
+    },
+    {
+      "date": "2026-12-17",
+      "note": "13 laga Conference League/Copa disaring; tidak ada EV estimasi >=+5% (Home >=+8%) yang didukung model/kabar tim."
+    },
+    {
+      "date": "2026-12-18",
+      "note": "11 laga disaring; kandidat terdekat Lazio tandang & Kasimpasa 1X tidak mencapai EV estimasi >=+5% (Home >=+8%)."
+    },
+    {
+      "date": "2026-12-19",
+      "note": "20 laga disaring; kandidat terdekat Villarreal tandang & Parma DNB hanya ditopang model sendiri tanpa kabar tim/model publik terverifikasi, EV estimasi jujur <+5%."
+    }
+  ]
 }
