@@ -1,7 +1,6 @@
 {
- "board_date": "2026-12-19",
- "history": [],
- "matches": [
+ "board_date": "2026-12-22",
+ "history": [
   {
    "id": "2026-12-19-sevilla-vs-santander",
    "date": "2026-12-19",
@@ -22,7 +21,13 @@
     "a": 5.96
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 4,
+    "score_a": 0,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-sassuolo-vs-parma",
@@ -44,7 +49,13 @@
     "a": 4.275
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 4,
+    "score_a": 1,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-leverkusen-vs-ein-frankfurt",
@@ -66,7 +77,13 @@
     "a": 6.21
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 4,
+    "score_a": 1,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-augsburg-vs-paderborn",
@@ -88,7 +105,13 @@
     "a": 5.08
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 3,
+    "score_a": 2,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-mainz-vs-fc-koln",
@@ -110,7 +133,13 @@
     "a": 3.635
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 2,
+    "score_a": 2,
+    "outcome": "D",
+    "correct_1x2": false,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-elversberg-vs-hamburg",
@@ -132,7 +161,13 @@
     "a": 4.41
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 1,
+    "score_a": 1,
+    "outcome": "D",
+    "correct_1x2": false,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-bournemouth-vs-coventry",
@@ -154,7 +189,13 @@
     "a": 8.2
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 1,
+    "score_a": 1,
+    "outcome": "D",
+    "correct_1x2": false,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-leeds-vs-fulham",
@@ -176,7 +217,13 @@
     "a": 4.625
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 3,
+    "score_a": 0,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-man-city-vs-hull",
@@ -198,7 +245,13 @@
     "a": 11.9
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 2,
+    "score_a": 1,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-valencia-vs-espanol",
@@ -220,7 +273,13 @@
     "a": 3.485
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 0,
+    "score_a": 2,
+    "outcome": "A",
+    "correct_1x2": false,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-excelsior-vs-az-alkmaar",
@@ -242,7 +301,13 @@
     "a": 1.796
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 1,
+    "score_a": 3,
+    "outcome": "A",
+    "correct_1x2": true,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-milan-vs-como",
@@ -264,7 +329,13 @@
     "a": 2.712
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 1,
+    "score_a": 1,
+    "outcome": "D",
+    "correct_1x2": false,
+    "correct_score": true
+   }
   },
   {
    "id": "2026-12-19-liverpool-vs-tottenham",
@@ -286,7 +357,13 @@
     "a": 4.065
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 2,
+    "score_a": 1,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-osasuna-vs-villarreal",
@@ -308,7 +385,13 @@
     "a": 2.292
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 1,
+    "score_a": 3,
+    "outcome": "A",
+    "correct_1x2": true,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-rb-leipzig-vs-dortmund",
@@ -330,7 +413,13 @@
     "a": 3.43
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 2,
+    "score_a": 0,
+    "outcome": "H",
+    "correct_1x2": false,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-roma-vs-juventus",
@@ -352,7 +441,13 @@
     "a": 4.215
    },
    "is_pick": false,
-   "result": null
+   "result": {
+    "score_h": 0,
+    "score_a": 3,
+    "outcome": "A",
+    "correct_1x2": false,
+    "correct_score": false
+   }
   },
   {
    "id": "2026-12-19-barcelona-vs-sociedad",
@@ -374,8 +469,1422 @@
     "a": 19.0
    },
    "is_pick": false,
+   "result": {
+    "score_h": 3,
+    "score_a": 0,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-nijmegen-vs-den-haag",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 18:15",
+   "league": "Eredivisie",
+   "home": "Nijmegen",
+   "away": "Den Haag",
+   "source": "model",
+   "prob": {
+    "h": 0.6541,
+    "d": 0.197,
+    "a": 0.1489
+   },
+   "score_mode": "2-0",
+   "odds": {
+    "h": 1.496,
+    "d": 4.95,
+    "a": 5.83
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 3,
+    "score_a": 0,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-fiorentina-vs-bologna",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 18:30",
+   "league": "Serie A",
+   "home": "Fiorentina",
+   "away": "Bologna",
+   "source": "model",
+   "prob": {
+    "h": 0.3105,
+    "d": 0.248,
+    "a": 0.4415
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.235,
+    "d": 3.52,
+    "a": 3.52
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 1,
+    "score_a": 3,
+    "outcome": "A",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-aberdeen-vs-celtic",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 19:00",
+   "league": "Premiership",
+   "home": "Aberdeen",
+   "away": "Celtic",
+   "source": "model",
+   "prob": {
+    "h": 0.1216,
+    "d": 0.1766,
+    "a": 0.7018
+   },
+   "score_mode": "0-2",
+   "odds": {
+    "h": 5.91,
+    "d": 4.75,
+    "a": 1.45
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 0,
+    "score_a": 3,
+    "outcome": "A",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-standard-vs-anderlecht",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 19:30",
+   "league": "Jupiler Pro League",
+   "home": "Standard",
+   "away": "Anderlecht",
+   "source": "model",
+   "prob": {
+    "h": 0.3544,
+    "d": 0.252,
+    "a": 0.3936
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 3.51,
+    "d": 3.63,
+    "a": 2.053
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 0,
+    "score_a": 2,
+    "outcome": "A",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-vallecano-vs-malaga",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 20:00",
+   "league": "LaLiga",
+   "home": "Vallecano",
+   "away": "Malaga",
+   "source": "model",
+   "prob": {
+    "h": 0.5838,
+    "d": 0.2434,
+    "a": 0.1727
+   },
+   "score_mode": "1-0",
+   "odds": {
+    "h": 1.603,
+    "d": 4.47,
+    "a": 5.96
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 3,
+    "score_a": 2,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-feyenoord-vs-twente",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 20:30",
+   "league": "Eredivisie",
+   "home": "Feyenoord",
+   "away": "Twente",
+   "source": "model",
+   "prob": {
+    "h": 0.3929,
+    "d": 0.2389,
+    "a": 0.3682
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.085,
+    "d": 4.005,
+    "a": 3.2
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 1,
+    "score_a": 4,
+    "outcome": "A",
+    "correct_1x2": false,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-cambuur-vs-groningen",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 20:30",
+   "league": "Eredivisie",
+   "home": "Cambuur",
+   "away": "Groningen",
+   "source": "model",
+   "prob": {
+    "h": 0.3772,
+    "d": 0.2262,
+    "a": 0.3966
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.652,
+    "d": 3.855,
+    "a": 2.466
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 1,
+    "score_a": 2,
+    "outcome": "A",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-brighton-vs-ipswich",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 21:00",
+   "league": "Premier League",
+   "home": "Brighton",
+   "away": "Ipswich",
+   "source": "model",
+   "prob": {
+    "h": 0.7468,
+    "d": 0.1778,
+    "a": 0.0754
+   },
+   "score_mode": "2-0",
+   "odds": {
+    "h": 1.352,
+    "d": 5.74,
+    "a": 9.8
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 4,
+    "score_a": 0,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-nott-m-forest-vs-everton",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 21:00",
+   "league": "Premier League",
+   "home": "Nott'm Forest",
+   "away": "Everton",
+   "source": "model",
+   "prob": {
+    "h": 0.4271,
+    "d": 0.2851,
+    "a": 0.2878
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.219,
+    "d": 3.49,
+    "a": 3.595
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 2,
+    "score_a": 1,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-sunderland-vs-crystal-palace",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 21:00",
+   "league": "Premier League",
+   "home": "Sunderland",
+   "away": "Crystal Palace",
+   "source": "model",
+   "prob": {
+    "h": 0.4523,
+    "d": 0.2765,
+    "a": 0.2712
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.453,
+    "d": 3.47,
+    "a": 3.13
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 2,
+    "score_a": 2,
+    "outcome": "D",
+    "correct_1x2": false,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-torino-vs-cagliari",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 21:00",
+   "league": "Serie A",
+   "home": "Torino",
+   "away": "Cagliari",
+   "source": "model",
+   "prob": {
+    "h": 0.4836,
+    "d": 0.2469,
+    "a": 0.2695
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.111,
+    "d": 3.345,
+    "a": 4.115
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 1,
+    "score_a": 0,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-venezia-vs-monza",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 21:00",
+   "league": "Serie A",
+   "home": "Venezia",
+   "away": "Monza",
+   "source": "model",
+   "prob": {
+    "h": 0.3417,
+    "d": 0.2511,
+    "a": 0.4073
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.39,
+    "d": 3.46,
+    "a": 3.245
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 1,
+    "score_a": 2,
+    "outcome": "A",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-freiburg-vs-stuttgart",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 21:30",
+   "league": "Bundesliga",
+   "home": "Freiburg",
+   "away": "Stuttgart",
+   "source": "model",
+   "prob": {
+    "h": 0.463,
+    "d": 0.2357,
+    "a": 0.3013
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.082,
+    "d": 3.775,
+    "a": 3.695
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 2,
+    "score_a": 1,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-rangers-vs-hearts",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 21:30",
+   "league": "Premiership",
+   "home": "Rangers",
+   "away": "Hearts",
+   "source": "model",
+   "prob": {
+    "h": 0.4764,
+    "d": 0.2263,
+    "a": 0.2974
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 1.57,
+    "d": 4.35,
+    "a": 4.925
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 4,
+    "score_a": 1,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-st-truiden-vs-kortrijk",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 22:00",
+   "league": "Jupiler Pro League",
+   "home": "St Truiden",
+   "away": "Kortrijk",
+   "source": "model",
+   "prob": {
+    "h": 0.6941,
+    "d": 0.1829,
+    "a": 0.1229
+   },
+   "score_mode": "2-0",
+   "odds": {
+    "h": 1.427,
+    "d": 5.03,
+    "a": 6.77
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 5,
+    "score_a": 1,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-olympiakos-vs-panetolikos",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 22:00",
+   "league": "Super League Yunani",
+   "home": "Olympiakos",
+   "away": "Panetolikos",
+   "source": "model",
+   "prob": {
+    "h": 0.8552,
+    "d": 0.1309,
+    "a": 0.0139
+   },
+   "score_mode": "2-0",
+   "odds": {
+    "h": 1.056,
+    "d": 10.7,
+    "a": 28.0
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 4,
+    "score_a": 0,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-celta-vs-ath-madrid",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 22:15",
+   "league": "LaLiga",
+   "home": "Celta",
+   "away": "Ath Madrid",
+   "source": "model",
+   "prob": {
+    "h": 0.2347,
+    "d": 0.2654,
+    "a": 0.4999
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 3.88,
+    "d": 3.605,
+    "a": 2.082
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 0,
+    "score_a": 2,
+    "outcome": "A",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-panathinaikos-vs-iraklis",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 22:30",
+   "league": "Super League Yunani",
+   "home": "Panathinaikos",
+   "away": "Iraklis",
+   "source": "model",
+   "prob": {
+    "h": 0.7851,
+    "d": 0.174,
+    "a": 0.0409
+   },
+   "score_mode": "2-0",
+   "odds": {
+    "h": 1.139,
+    "d": 7.3,
+    "a": 16.5
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 3,
+    "score_a": 1,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-go-ahead-eagles-vs-ajax",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 22:45",
+   "league": "Eredivisie",
+   "home": "Go Ahead Eagles",
+   "away": "Ajax",
+   "source": "model",
+   "prob": {
+    "h": 0.1716,
+    "d": 0.2048,
+    "a": 0.6237
+   },
+   "score_mode": "1-2",
+   "odds": {
+    "h": 4.695,
+    "d": 4.64,
+    "a": 1.63
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 0,
+    "score_a": 0,
+    "outcome": "D",
+    "correct_1x2": false,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-arsenal-vs-man-united",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 23:30",
+   "league": "Premier League",
+   "home": "Arsenal",
+   "away": "Man United",
+   "source": "model",
+   "prob": {
+    "h": 0.7232,
+    "d": 0.1907,
+    "a": 0.0861
+   },
+   "score_mode": "2-0",
+   "odds": {
+    "h": 1.412,
+    "d": 5.58,
+    "a": 7.8
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 3,
+    "score_a": 2,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-union-berlin-vs-hoffenheim",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-20 23:30",
+   "league": "Bundesliga",
+   "home": "Union Berlin",
+   "away": "Hoffenheim",
+   "source": "model",
+   "prob": {
+    "h": 0.2824,
+    "d": 0.2371,
+    "a": 0.4805
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 4.07,
+    "d": 4.42,
+    "a": 1.84
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 1,
+    "score_a": 5,
+    "outcome": "A",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-genoa-vs-udinese",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-21 00:00",
+   "league": "Serie A",
+   "home": "Genoa",
+   "away": "Udinese",
+   "source": "model",
+   "prob": {
+    "h": 0.4761,
+    "d": 0.2464,
+    "a": 0.2776
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.317,
+    "d": 3.315,
+    "a": 3.54
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 0,
+    "score_a": 2,
+    "outcome": "A",
+    "correct_1x2": false,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-alaves-vs-elche",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-21 00:30",
+   "league": "LaLiga",
+   "home": "Alaves",
+   "away": "Elche",
+   "source": "model",
+   "prob": {
+    "h": 0.4928,
+    "d": 0.2657,
+    "a": 0.2415
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 1.84,
+    "d": 3.945,
+    "a": 4.575
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 2,
+    "score_a": 0,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-getafe-vs-levante",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-21 00:30",
+   "league": "LaLiga",
+   "home": "Getafe",
+   "away": "Levante",
+   "source": "model",
+   "prob": {
+    "h": 0.3577,
+    "d": 0.2944,
+    "a": 0.3479
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.439,
+    "d": 3.385,
+    "a": 3.225
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 1,
+    "score_a": 0,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-st-gilloise-vs-club-brugge",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-21 00:30",
+   "league": "Jupiler Pro League",
+   "home": "St. Gilloise",
+   "away": "Club Brugge",
+   "source": "model",
+   "prob": {
+    "h": 0.4949,
+    "d": 0.2384,
+    "a": 0.2667
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.218,
+    "d": 3.82,
+    "a": 2.989
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 2,
+    "score_a": 2,
+    "outcome": "D",
+    "correct_1x2": false,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-westerlo-vs-gent",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-21 01:15",
+   "league": "Jupiler Pro League",
+   "home": "Westerlo",
+   "away": "Gent",
+   "source": "model",
+   "prob": {
+    "h": 0.3079,
+    "d": 0.2396,
+    "a": 0.4525
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.999,
+    "d": 3.53,
+    "a": 2.321
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 3,
+    "score_a": 2,
+    "outcome": "H",
+    "correct_1x2": false,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-schalke-04-vs-m-gladbach",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-21 01:30",
+   "league": "Bundesliga",
+   "home": "Schalke 04",
+   "away": "M'gladbach",
+   "source": "model",
+   "prob": {
+    "h": 0.3891,
+    "d": 0.2569,
+    "a": 0.3539
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.209,
+    "d": 3.945,
+    "a": 3.235
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 2,
+    "score_a": 1,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-psv-eindhoven-vs-zwolle",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-21 02:00",
+   "league": "Eredivisie",
+   "home": "PSV Eindhoven",
+   "away": "Zwolle",
+   "source": "model",
+   "prob": {
+    "h": 0.8633,
+    "d": 0.1007,
+    "a": 0.0361
+   },
+   "score_mode": "2-0",
+   "odds": {
+    "h": 1.115,
+    "d": 10.8,
+    "a": 18.5
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 1,
+    "score_a": 0,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-atalanta-vs-napoli",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-21 02:45",
+   "league": "Serie A",
+   "home": "Atalanta",
+   "away": "Napoli",
+   "source": "model",
+   "prob": {
+    "h": 0.3851,
+    "d": 0.2511,
+    "a": 0.3638
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.541,
+    "d": 4.015,
+    "a": 2.683
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 2,
+    "score_a": 2,
+    "outcome": "D",
+    "correct_1x2": false,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-20-la-coruna-vs-real-madrid",
+   "date": "2026-12-20",
+   "kickoff_wib": "2026-12-21 03:00",
+   "league": "LaLiga",
+   "home": "La Coruna",
+   "away": "Real Madrid",
+   "source": "model",
+   "prob": {
+    "h": 0.1267,
+    "d": 0.22,
+    "a": 0.6533
+   },
+   "score_mode": "0-2",
+   "odds": {
+    "h": 12.4,
+    "d": 7.1,
+    "a": 1.259
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 0,
+    "score_a": 3,
+    "outcome": "A",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-21-al-riyadh-vs-al-hilal",
+   "date": "2026-12-21",
+   "kickoff_wib": "2026-12-21 21:45",
+   "league": "Saudi Pro League",
+   "home": "Al Riyadh",
+   "away": "Al Hilal",
+   "source": "pasar",
+   "prob": {
+    "h": 0.0406,
+    "d": 0.0719,
+    "a": 0.8875
+   },
+   "score_mode": "0-3",
+   "odds": {
+    "h": 23.0,
+    "d": 13.0,
+    "a": 1.053
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 0,
+    "score_a": 4,
+    "outcome": "A",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-21-al-ittihad-vs-al-shabab",
+   "date": "2026-12-21",
+   "kickoff_wib": "2026-12-22 00:00",
+   "league": "Saudi Pro League",
+   "home": "Al Ittihad",
+   "away": "Al Shabab",
+   "source": "pasar",
+   "prob": {
+    "h": 0.4444,
+    "d": 0.2482,
+    "a": 0.3074
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.103,
+    "d": 3.765,
+    "a": 3.04
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 4,
+    "score_a": 4,
+    "outcome": "D",
+    "correct_1x2": false,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-21-trabzonspor-vs-kocaelispor",
+   "date": "2026-12-21",
+   "kickoff_wib": "2026-12-22 00:00",
+   "league": "Super Lig Turki",
+   "home": "Trabzonspor",
+   "away": "Kocaelispor",
+   "source": "pasar",
+   "prob": {
+    "h": 0.6372,
+    "d": 0.2115,
+    "a": 0.1513
+   },
+   "score_mode": "1-0",
+   "odds": {
+    "h": 1.522,
+    "d": 4.585,
+    "a": 6.41
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 0,
+    "score_a": 1,
+    "outcome": "A",
+    "correct_1x2": false,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-21-hamkam-vs-kongsvinger",
+   "date": "2026-12-21",
+   "kickoff_wib": "2026-12-22 00:00",
+   "league": "Eliteserien Norwegia",
+   "home": "HamKam",
+   "away": "Kongsvinger",
+   "source": "pasar",
+   "prob": {
+    "h": 0.5763,
+    "d": 0.219,
+    "a": 0.2047
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 1.657,
+    "d": 4.36,
+    "a": 4.665
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 1,
+    "score_a": 0,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-21-craiova-vs-otelul-galati",
+   "date": "2026-12-21",
+   "kickoff_wib": "2026-12-22 00:30",
+   "league": "Superliga Romania",
+   "home": "Craiova",
+   "away": "Otelul Galati",
+   "source": "pasar",
+   "prob": {
+    "h": 0.741,
+    "d": 0.1748,
+    "a": 0.0842
+   },
+   "score_mode": "2-0",
+   "odds": {
+    "h": 1.25,
+    "d": 5.3,
+    "a": 11.0
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 6,
+    "score_a": 0,
+    "outcome": "H",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-21-maccabi-haifa-vs-maccabi-tel-aviv",
+   "date": "2026-12-21",
+   "kickoff_wib": "2026-12-22 01:30",
+   "league": "Premier League Israel",
+   "home": "Maccabi Haifa",
+   "away": "Maccabi Tel Aviv",
+   "source": "pasar",
+   "prob": {
+    "h": 0.2624,
+    "d": 0.2315,
+    "a": 0.5061
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 3.53,
+    "d": 4.0,
+    "a": 1.83
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 0,
+    "score_a": 1,
+    "outcome": "A",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-21-rio-ave-vs-benfica",
+   "date": "2026-12-21",
+   "kickoff_wib": "2026-12-22 01:45",
+   "league": "Liga Portugal",
+   "home": "Rio Ave",
+   "away": "Benfica",
+   "source": "model",
+   "prob": {
+    "h": 0.0507,
+    "d": 0.1211,
+    "a": 0.8282
+   },
+   "score_mode": "0-2",
+   "odds": {
+    "h": 23.0,
+    "d": 11.3,
+    "a": 1.111
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 2,
+    "score_a": 5,
+    "outcome": "A",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-21-chelsea-vs-aston-villa",
+   "date": "2026-12-21",
+   "kickoff_wib": "2026-12-22 03:00",
+   "league": "Premier League",
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "source": "model",
+   "prob": {
+    "h": 0.391,
+    "d": 0.2632,
+    "a": 0.3458
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.135,
+    "d": 3.96,
+    "a": 3.395
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 0,
+    "score_a": 2,
+    "outcome": "A",
+    "correct_1x2": false,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-21-ath-bilbao-vs-betis",
+   "date": "2026-12-21",
+   "kickoff_wib": "2026-12-22 03:00",
+   "league": "LaLiga",
+   "home": "Ath Bilbao",
+   "away": "Betis",
+   "source": "model",
+   "prob": {
+    "h": 0.3515,
+    "d": 0.2763,
+    "a": 0.3721
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 2.011,
+    "d": 3.88,
+    "a": 3.84
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 2,
+    "score_a": 1,
+    "outcome": "H",
+    "correct_1x2": false,
+    "correct_score": false
+   }
+  },
+  {
+   "id": "2026-12-21-famalicao-vs-porto",
+   "date": "2026-12-21",
+   "kickoff_wib": "2026-12-22 03:45",
+   "league": "Liga Portugal",
+   "home": "Famalicao",
+   "away": "Porto",
+   "source": "model",
+   "prob": {
+    "h": 0.1516,
+    "d": 0.2053,
+    "a": 0.6431
+   },
+   "score_mode": "0-1",
+   "odds": {
+    "h": 8.4,
+    "d": 4.79,
+    "a": 1.421
+   },
+   "is_pick": false,
+   "result": {
+    "score_h": 3,
+    "score_a": 4,
+    "outcome": "A",
+    "correct_1x2": true,
+    "correct_score": false
+   }
+  }
+ ],
+ "matches": [
+  {
+   "id": "2026-12-22-dewa-united-vs-bali-united",
+   "date": "2026-12-22",
+   "kickoff_wib": "2026-12-22 15:30",
+   "league": "Indonesia Super League",
+   "home": "Dewa United",
+   "away": "Bali United",
+   "source": "pasar",
+   "prob": {
+    "h": 0.5598,
+    "d": 0.2403,
+    "a": 0.1998
+   },
+   "score_mode": "1-0",
+   "odds": {
+    "h": 1.61,
+    "d": 3.75,
+    "a": 4.51
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-22-psim-yogyakarta-vs-garuda-yaksa",
+   "date": "2026-12-22",
+   "kickoff_wib": "2026-12-22 15:30",
+   "league": "Indonesia Super League",
+   "home": "PSIM Yogyakarta",
+   "away": "Garuda Yaksa",
+   "source": "pasar",
+   "prob": {
+    "h": 0.4952,
+    "d": 0.2651,
+    "a": 0.2397
+   },
+   "score_mode": "1-0",
+   "odds": {
+    "h": 1.82,
+    "d": 3.4,
+    "a": 3.76
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-22-java-united-vs-pss-sleman",
+   "date": "2026-12-22",
+   "kickoff_wib": "2026-12-22 15:30",
+   "league": "Indonesia Super League",
+   "home": "Java United",
+   "away": "PSS Sleman",
+   "source": "pasar",
+   "prob": {
+    "h": 0.6491,
+    "d": 0.1983,
+    "a": 0.1527
+   },
+   "score_mode": "2-0",
+   "odds": {
+    "h": 1.39,
+    "d": 4.55,
+    "a": 5.91
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-22-persijap-jepara-vs-persija-jakarta",
+   "date": "2026-12-22",
+   "kickoff_wib": "2026-12-22 19:00",
+   "league": "Indonesia Super League",
+   "home": "Persijap Jepara",
+   "away": "Persija Jakarta",
+   "source": "pasar",
+   "prob": {
+    "h": 0.0883,
+    "d": 0.1732,
+    "a": 0.7384
+   },
+   "score_mode": "0-2",
+   "odds": {
+    "h": 10.2,
+    "d": 5.2,
+    "a": 1.22
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-22-persebaya-surabaya-vs-persik-kediri",
+   "date": "2026-12-22",
+   "kickoff_wib": "2026-12-22 19:00",
+   "league": "Indonesia Super League",
+   "home": "Persebaya Surabaya",
+   "away": "Persik Kediri",
+   "source": "pasar",
+   "prob": {
+    "h": 0.4623,
+    "d": 0.2782,
+    "a": 0.2594
+   },
+   "score_mode": "1-0",
+   "odds": {
+    "h": 1.95,
+    "d": 3.24,
+    "a": 3.475
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-22-fc-goa-vs-mohun-bagan",
+   "date": "2026-12-22",
+   "kickoff_wib": "2026-12-22 21:00",
+   "league": "India Super League",
+   "home": "FC Goa",
+   "away": "Mohun Bagan",
+   "source": "pasar",
+   "prob": {
+    "h": 0.2795,
+    "d": 0.2707,
+    "a": 0.4498
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 3.235,
+    "d": 3.34,
+    "a": 2.01
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-22-asyut-petroleum-vs-enppi",
+   "date": "2026-12-22",
+   "kickoff_wib": "2026-12-22 22:00",
+   "league": "Egypt Premier League",
+   "home": "Asyut Petroleum",
+   "away": "ENPPI",
+   "source": "pasar",
+   "prob": {
+    "h": 0.2182,
+    "d": 0.2897,
+    "a": 0.4921
+   },
+   "score_mode": "0-1",
+   "odds": {
+    "h": 4.15,
+    "d": 3.125,
+    "a": 1.84
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-22-abo-qair-semad-vs-wadi-degla",
+   "date": "2026-12-22",
+   "kickoff_wib": "2026-12-22 22:00",
+   "league": "Egypt Premier League",
+   "home": "Abo Qair Semad",
+   "away": "Wadi Degla",
+   "source": "pasar",
+   "prob": {
+    "h": 0.262,
+    "d": 0.3034,
+    "a": 0.4346
+   },
+   "score_mode": "0-1",
+   "odds": {
+    "h": 3.45,
+    "d": 2.98,
+    "a": 2.08
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-22-ghazl-el-mahalla-vs-al-mokawloon",
+   "date": "2026-12-22",
+   "kickoff_wib": "2026-12-23 01:00",
+   "league": "Egypt Premier League",
+   "home": "Ghazl El Mahalla",
+   "away": "Al Mokawloon",
+   "source": "pasar",
+   "prob": {
+    "h": 0.2892,
+    "d": 0.3263,
+    "a": 0.3846
+   },
+   "score_mode": "0-0",
+   "odds": {
+    "h": 3.125,
+    "d": 2.77,
+    "a": 2.35
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-22-national-bank-of-egypt-vs-el-qanah",
+   "date": "2026-12-22",
+   "kickoff_wib": "2026-12-23 01:00",
+   "league": "Egypt Premier League",
+   "home": "National Bank of Egypt",
+   "away": "El Qanah",
+   "source": "pasar",
+   "prob": {
+    "h": 0.5288,
+    "d": 0.2659,
+    "a": 0.2053
+   },
+   "score_mode": "1-0",
+   "odds": {
+    "h": 1.71,
+    "d": 3.4,
+    "a": 4.405
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-22-sp-braga-vs-academico-viseu",
+   "date": "2026-12-22",
+   "kickoff_wib": "2026-12-23 01:45",
+   "league": "Liga Portugal",
+   "home": "Sp Braga",
+   "away": "Academico Viseu",
+   "source": "model",
+   "prob": {
+    "h": 0.5565,
+    "d": 0.2321,
+    "a": 0.2114
+   },
+   "score_mode": "1-0",
+   "odds": {
+    "h": 1.443,
+    "d": 4.735,
+    "a": 7.85
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-22-inter-vs-lazio",
+   "date": "2026-12-22",
+   "kickoff_wib": "2026-12-23 03:00",
+   "league": "Supercoppa Italiana",
+   "home": "Inter",
+   "away": "Lazio",
+   "source": "model",
+   "prob": {
+    "h": 0.5415,
+    "d": 0.2195,
+    "a": 0.239
+   },
+   "score_mode": "1-1",
+   "odds": {
+    "h": 1.776,
+    "d": 4.16,
+    "a": 4.715
+   },
+   "is_pick": false,
+   "result": null
+  },
+  {
+   "id": "2026-12-22-sp-lisbon-vs-estoril",
+   "date": "2026-12-22",
+   "kickoff_wib": "2026-12-23 03:45",
+   "league": "Liga Portugal",
+   "home": "Sp Lisbon",
+   "away": "Estoril",
+   "source": "model",
+   "prob": {
+    "h": 0.8675,
+    "d": 0.1036,
+    "a": 0.0289
+   },
+   "score_mode": "2-0",
+   "odds": {
+    "h": 1.181,
+    "d": 8.55,
+    "a": 14.6
+   },
+   "is_pick": false,
    "result": null
   }
  ],
- "updated": "2026-12-19T12:38:08+00:00"
+ "updated": "2026-12-22T02:13:42+00:00"
 }
