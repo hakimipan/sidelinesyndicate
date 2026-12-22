@@ -541,13 +541,59 @@ async function fetchJson(url,optional){
   if(!res.ok){ if(optional&&res.status===404) return null; throw new Error(url+" menjawab HTTP "+res.status); }
   return res.json();
 }
+/* Sumber utama: Google Sheets "Sideline Syndicate Web Data" (tab Web_*),
+   ditulis run analisis pagi. Fallback: data.json + predictions.json di repo. */
+const WEB_SHEET_ID="129udYfpU7I5uPYuGbfxMsDPpRQP4uLBH3LqQgwoPo0U";
+async function fetchSheetTab(name){
+  const url="https://docs.google.com/spreadsheets/d/"+WEB_SHEET_ID+
+    "/gviz/tq?tqx=out:json&headers=1&sheet="+encodeURIComponent(name);
+  const res=await fetch(url,{cache:"no-cache"});
+  if(!res.ok) throw new Error("Google Sheets menjawab HTTP "+res.status);
+  const text=await res.text();
+  const json=JSON.parse(text.slice(text.indexOf("{"),text.lastIndexOf("}")+1));
+  const cols=json.table.cols.map(c=>c.label);
+  return json.table.rows.map(r=>{
+    const o={}; (r.c||[]).forEach((cell,i)=>{ o[cols[i]]=cell?cell.v:null; }); return o;
+  });
+}
+const num=v=>v===null||v===""||v===undefined?null:Number(v);
+const bool=v=>v===true||v==="TRUE"||v==="true";
+async function loadFromSheet(){
+  const [meta,picks,zero,papan]=await Promise.all(
+    ["Web_Meta","Web_Pick","Web_Zero","Web_Papan"].map(fetchSheetTab));
+  const m={}; meta.forEach(r=>{ m[r.key]=r.value; });
+  if(!m.board_date&&!picks.length) throw new Error("tab Web_* kosong");
+  const data={system:m.system||"",mode:m.mode||"",started:m.started||"",
+    picks:picks.map(p=>({id:num(p.id),date:p.date,kickoff_wib:p.kickoff_wib,
+      match:p.match,league:p.league,market:p.market,pick:p.pick,odds:num(p.odds),
+      est_prob:num(p.est_prob),ev:num(p.ev),result:p.result||null,
+      profit:num(p.profit),reason:p.reason||""})),
+    zero_days:zero.map(z=>({date:z.date,note:z.note||""}))};
+  const toMatch=r=>({id:r.id,date:r.date,kickoff_wib:r.kickoff_wib,league:r.league,
+    home:r.home,away:r.away,source:r.source,
+    prob:{h:num(r.prob_h),d:num(r.prob_d),a:num(r.prob_a)},score_mode:r.score_mode,
+    odds:{h:num(r.odds_h),d:num(r.odds_d),a:num(r.odds_a)},is_pick:bool(r.is_pick),
+    result:r.score_h===null||r.score_h===""?null:
+      {score_h:num(r.score_h),score_a:num(r.score_a),outcome:r.outcome,
+       correct_1x2:bool(r.correct_1x2),correct_score:bool(r.correct_score)}});
+  const predictions={board_date:m.board_date||null,updated:m.updated||null,
+    matches:papan.filter(r=>r.status==="board").map(toMatch),
+    history:papan.filter(r=>r.status==="history").map(toMatch)};
+  return {data,predictions,source:"Google Sheets"};
+}
 async function load(){
   $("loading-state").hidden=false; $("error-state").hidden=true; $("content").hidden=true;
   try{
-    const [data,predictions]=await Promise.all([
-      fetchJson("data.json",false),
-      fetchJson("predictions.json",true).catch(()=>null)
-    ]);
+    let data,predictions,source;
+    try{
+      ({data,predictions,source}=await loadFromSheet());
+    }catch(sheetErr){
+      [data,predictions]=await Promise.all([
+        fetchJson("data.json",false),
+        fetchJson("predictions.json",true).catch(()=>null)
+      ]);
+      source="file cadangan di repo";
+    }
     const pred=predictions||{};
     boardMatches=Array.isArray(pred.matches)?pred.matches:[];
     activeFilter="semua";
@@ -556,7 +602,7 @@ async function load(){
     const lastPick=Array.isArray(data.picks)&&data.picks.length?data.picks[data.picks.length-1].date:null;
     const shownDate=boardDate||lastZero||lastPick;
     $("board-date").textContent=shownDate?fmtDate(shownDate,true):"";
-    $("data-info").innerHTML="<strong>Model</strong> Elo + Dixon-Coles untuk liga top Eropa, tag Pasar untuk liga lain. "+
+    $("data-info").innerHTML="<strong>Model</strong> Elo + Dixon-Coles untuk liga top Eropa, tag Pasar untuk liga lain. Sumber data: "+esc(source)+". "+
       (updated?"Data terakhir diperbarui <strong>"+esc(fmtDate(updated))+"</strong> pada run analisis 09.00 WIB."
         :"Papan prediksi belum terisi, terisi pada run analisis 09.00 WIB. Catatan pick terakhir "+
           (shownDate?"<strong>"+esc(fmtDate(shownDate))+"</strong>.":"belum ada."));
