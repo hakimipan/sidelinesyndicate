@@ -3,418 +3,312 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sideline Syndicate — Papan prediksi sepak bola</title>
-<meta name="description" content="Papan prediksi sepak bola Live Bet v3.1 mode kertas: prediksi semua laga liga populer, riwayat dan akurasi, serta buku besar value pick.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<title>Prediksi Sepak Bola dari Model – Gratis, Hasil Transparan | Sideline Syndicate</title>
+<meta name="description" content="Prediksi sepak bola papan harian dari model Elo + Dixon-Coles dan harga pasar, ditulis sebelum kickoff dan dihitung terbuka menurut skor akhir.">
 <style>
 :root{
-  --bg:#F3F4F6; --surface:#FFFFFF; --surface-subtle:#F7F7F8;
-  --primary:#18181B; --secondary:#52525B;
-  --accent:#CF3D19; --accent-deep:#A93213; --accent-soft:#FFF0EC;
-  --outline:#E5E7EB; --outline-strong:#D1D5DB;
-  --win:#15803D; --win-bg:#DCFCE7; --lose:#BA1A1A; --lose-bg:#FFDAD6;
-  --bar-away:#A1A1AA; --on-accent:#FFFFFF;
-  --font-display:"Plus Jakarta Sans",system-ui,sans-serif;
-  --font-ui:"Inter",system-ui,sans-serif;
-  --font-mono:"JetBrains Mono",ui-monospace,monospace;
-  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px; --r-card:24px;
+  --bg:#f4f5f7; --surface:#ffffff; --surface-2:#eef0f3; --ink:#16181d; --ink-2:#3c414b;
+  --muted:#5b6270; --line:#dde1e7; --accent:#cf3d19; --accent-dark:#a82f10; --accent-soft:#fdeee9;
+  --dark:#171a20; --dark-2:#22262f; --on-dark:#ffffff; --on-dark-2:#c6ccd6;
+  --green:#157347; --green-soft:#e6f4ec; --red:#b42318; --red-soft:#fdecea;
+  --font-ui:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --radius:14px; --radius-s:9px; --wrap:1180px;
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--primary);font-family:var(--font-ui);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
-.skip-link{position:absolute;left:16px;top:-64px;z-index:60;background:var(--primary);color:var(--surface);padding:10px 16px;border-radius:var(--r-md);text-decoration:none;font-weight:600}
-.skip-link:focus{top:12px}
-[hidden]{display:none !important}
-
-/* Header ala NerdyTips: bar putih penuh, logo kiri, nav tengah, aksi kanan */
-.topbar-wrap{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--outline)}
-.topbar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:14px 20px}
-.logo{font-family:var(--font-display);font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:14px;font-weight:800}
-.logo>span:last-child{color:var(--accent)}
-.logo .logo-mark{color:var(--on-accent)}
-.nav-pills{display:flex;gap:2px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
-.nav-pills::-webkit-scrollbar{display:none}
-.nav-pills a{padding:8px 14px;border-radius:var(--r-md);text-decoration:none;font-weight:600;font-size:14px;color:var(--secondary);white-space:nowrap;transition:background-color .15s ease,color .15s ease}
-.nav-pills a:hover{color:var(--primary);background:var(--surface-subtle)}
-.nav-pills a.active{color:var(--accent-deep);background:var(--accent-soft)}
-.topbar-right{display:flex;align-items:center;gap:12px;white-space:nowrap}
-.mode-badge{background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13px;padding:8px 14px;border-radius:var(--r-md)}
-.board-date{color:var(--secondary);font-size:13px;font-weight:500}
-
-main{max-width:1240px;margin:0 auto;padding:0 20px 56px}
-section{scroll-margin-top:92px}
-
-/* Hero */
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(320px,5fr);gap:28px;align-items:start;padding:44px 0 30px}
-.hero h1{font-family:var(--font-display);font-weight:800;letter-spacing:-.025em;font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:0 0 16px}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero-lead{margin:0;color:var(--secondary);font-size:17px;max-width:620px}
-.hero-lead strong{color:var(--primary)}
-.data-info{margin:16px 0 0;color:var(--secondary);font-size:13px;max-width:620px}
-.data-info strong{color:var(--primary);font-weight:600}
-.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
-.hero-stat{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r-lg);padding:16px}
-.hero-stat .num{font-family:var(--font-display);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1}
-.hero-stat .lbl{color:var(--secondary);font-size:13px;margin-top:6px}
-.coral-panel{background:var(--accent);color:var(--on-accent);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column}
-.coral-panel .panel-label{font-weight:600;font-size:15px}
-.coral-panel .big-number{font-family:var(--font-display);font-weight:800;letter-spacing:-.03em;font-size:clamp(52px,6vw,76px);line-height:1;margin:10px 0 6px}
-.coral-panel .panel-note{font-size:14px;margin:0 0 18px}
-.stat-rows{margin-top:auto}
-.stat-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-top:1px solid rgba(255,255,255,.3)}
-.stat-row .k{font-size:14px;font-weight:500}
-.stat-row .v{font-family:var(--font-mono);font-weight:700;font-size:16px}
-
-.card{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r-card);padding:26px}
-.card h2,.section-head h2{font-family:var(--font-display);font-size:24px;font-weight:800;letter-spacing:-.015em;margin:0}
-.card .card-sub,.section-head p{color:var(--secondary);font-size:14px;margin:6px 0 0;max-width:760px}
-.section-head{margin:34px 0 18px}
-.section-head .kicker{color:var(--accent-deep);font-weight:700;font-size:13px;margin:0 0 6px}
-
-.chart-card{margin-bottom:8px}
-.chart-wrap{position:relative;min-height:230px;margin-top:18px}
-.chart-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
-.chart-empty{color:var(--secondary);font-size:14px;margin-top:18px}
-
-/* Papan: kartu laga besar ala NerdyTips */
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px;align-items:center}
-.toolbar label{font-size:13px;font-weight:600;color:var(--secondary)}
-.search-input,.sort-select{font:inherit;font-size:14px;color:var(--primary);background:var(--surface);border:1px solid var(--outline-strong);border-radius:var(--r-md);padding:9px 12px;min-height:42px}
-.search-input{flex:1;min-width:180px;background:var(--surface)}
-.sort-select{cursor:pointer}
-.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 2px}
-.chip{font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:var(--surface);color:var(--secondary);border:1px solid var(--outline-strong);border-radius:999px;padding:7px 14px;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
-.chip:hover{color:var(--primary)}
-.chip[aria-pressed="true"]{background:var(--primary);color:var(--surface);border-color:var(--primary)}
-.league-group{margin-top:26px}
-.league-group h3{font-family:var(--font-display);font-size:17px;font-weight:700;margin:0 0 14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.league-group h3 .count{color:var(--secondary);font-family:var(--font-ui);font-weight:500;font-size:13px}
-.match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.match{background:var(--surface);border:1px solid var(--outline);border-radius:var(--r-xl);padding:20px;display:flex;flex-direction:column}
-.match.is-pick{border:2px solid var(--accent)}
-.match-league{display:flex;justify-content:space-between;gap:12px;color:var(--secondary);font-size:13px;font-weight:600}
-.match-kick{font-family:var(--font-mono);font-weight:600;white-space:nowrap}
-.match-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:18px 0 16px}
-.team{font-family:var(--font-display);font-weight:700;font-size:19px;line-height:1.25}
-.team.away{text-align:right}
-.vs-badge{width:38px;height:38px;border-radius:999px;background:var(--surface-subtle);border:1px solid var(--outline);display:grid;place-items:center;color:var(--secondary);font-size:12px;font-weight:700}
-.odds-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.odds-chip{background:var(--surface-subtle);border:1px solid var(--outline);border-radius:var(--r-md);padding:10px 12px;text-align:center}
-.odds-chip.best{background:var(--accent-soft);border-color:var(--accent)}
-.oc-k{display:block;color:var(--secondary);font-size:12px;font-weight:700}
-.oc-v{display:block;font-family:var(--font-mono);font-weight:700;font-size:18px;margin:2px 0}
-.oc-p{display:block;color:var(--secondary);font-size:12px;font-family:var(--font-mono)}
-.prob-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;margin:16px 0 0;background:var(--surface-subtle)}
-.prob-bar .seg-h{background:var(--primary)}
-.prob-bar .seg-d{background:var(--accent)}
-.prob-bar .seg-a{background:var(--bar-away)}
-.best-tip{display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--primary);color:var(--surface);border-radius:var(--r-lg);padding:14px 16px;margin-top:16px}
-.bt-label{display:block;font-size:12px;font-weight:700;color:var(--bar-away)}
-.best-tip strong{font-family:var(--font-display);font-size:16px}
-.bt-sub{display:block;font-size:13px;color:var(--bar-away);margin-top:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:15px;line-height:1.55}
+a{color:var(--accent-dark)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:26px;min-height:58px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--on-dark);display:grid;place-items:center;font-size:13px;font-weight:800}
+.logo em{font-style:normal;color:var(--accent)}
+.nav{display:flex;gap:4px;margin:0 auto}
+.nav a{color:var(--ink-2);text-decoration:none;font-weight:600;font-size:14px;padding:7px 11px;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--surface-2)}
+.nav a.active{background:var(--accent-soft);color:var(--accent-dark)}
+.top-right{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.board-date{color:var(--muted);font-size:13px}
+.mode-btn{background:var(--accent);color:var(--on-dark);border:0;border-radius:9px;padding:8px 14px;font:700 13px var(--font-ui);cursor:pointer}
+.mode-btn:hover{background:var(--accent-dark)}
+.intro{padding:30px 0 6px}
+.intro h1{font-size:34px;line-height:1.15;letter-spacing:-.025em;margin:0 0 10px}
+.intro p{max-width:820px;color:var(--ink-2);margin:0 0 8px;font-size:16px}
+.intro .data-info{font-size:13px;color:var(--muted)}
+.day-tabs{display:flex;gap:8px;margin:22px 0 0;flex-wrap:wrap}
+.day-tab{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:8px 18px;font:700 14px var(--font-ui);cursor:pointer}
+.day-tab[aria-selected="true"]{background:var(--dark);color:var(--on-dark);border-color:var(--dark)}
+section{scroll-margin-top:76px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:26px 0 6px;flex-wrap:wrap}
+.sec-head h2{font-size:24px;letter-spacing:-.02em;margin:0}
+.sec-sub{color:var(--muted);margin:0 0 16px;max-width:860px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:12px}
+.feat-league{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:600}
+.feat-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}
+.feat-team{display:flex;flex-direction:column;align-items:center;gap:7px;font-weight:800;font-size:16px;line-height:1.25}
+.badge{width:46px;height:46px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;font:800 14px var(--font-mono);color:var(--ink-2)}
+.feat-mid{font:700 15px var(--font-mono);color:var(--ink-2)}
+.feat-mid small{display:block;font:600 11px var(--font-ui);color:var(--muted)}
+.odds-line{display:flex;justify-content:center;gap:8px;font:600 13px var(--font-mono);color:var(--ink-2);flex-wrap:wrap}
+.odds-line b{color:var(--ink)}
+.odds-line .win{background:var(--accent-soft);color:var(--accent-dark);border-radius:6px;padding:1px 7px}
+.prob-table{width:100%;border-collapse:collapse;font-size:13px}
+.prob-table td{padding:5px 0;border-top:1px solid var(--line);color:var(--ink-2)}
+.prob-table td:first-child{font-weight:700;color:var(--ink);width:42%}
+.prob-table td:last-child{text-align:right;font-family:var(--font-mono);font-weight:700;color:var(--ink)}
+.prob-bar{display:flex;height:7px;border-radius:99px;overflow:hidden;background:var(--surface-2)}
+.seg-h{background:var(--dark)} .seg-d{background:var(--accent)} .seg-a{background:#b9c0cb}
+.best-tip{background:var(--dark);color:var(--on-dark);border-radius:var(--radius-s);padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto}
+.bt-label{display:block;font-size:11px;color:var(--on-dark-2);font-weight:700}
+.best-tip strong{font-size:15px}
+.bt-sub{display:block;font-size:12px;color:var(--on-dark-2)}
 .bt-conf{font-family:var(--font-mono);white-space:nowrap}
-.bt-conf b{font-size:24px;color:var(--accent)}
-.bt-conf span{color:var(--bar-away);font-size:13px}
-.match-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
-.match-src{color:var(--secondary);font-size:12px}
-.match-tags{display:flex;gap:6px;flex-shrink:0}
-.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surface-subtle);color:var(--secondary);border:1px solid var(--outline)}
-.tag.pick-tag{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.match-meta{color:var(--secondary);font-size:13px}
-.empty-state{padding:28px 4px 8px;color:var(--secondary);font-size:15px;max-width:560px}
-.empty-state strong{color:var(--primary)}
-
-/* Akurasi + riwayat */
-.board-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
-.acc-summary{display:flex;gap:28px;margin:18px 0 6px;flex-wrap:wrap}
-.acc-summary .num{font-family:var(--font-display);font-weight:800;font-size:36px;letter-spacing:-.02em;line-height:1}
-.acc-summary .lbl{color:var(--secondary);font-size:13px;margin-top:5px}
-.acc-row{padding:12px 0;border-top:1px solid var(--outline)}
-.acc-row-head{display:flex;justify-content:space-between;gap:12px;font-size:14px}
-.acc-row-head .lg{font-weight:600}
+.bt-conf b{font-size:24px;color:#ff8a66}
+.bt-conf span{color:var(--on-dark-2);font-size:12px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--ink-2);background:var(--surface)}
+.tag.pick-tag{background:var(--accent-soft);border-color:transparent;color:var(--accent-dark)}
+.verdict{font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px}
+.verdict.ok{background:var(--green-soft);color:var(--green)}
+.verdict.no{background:var(--red-soft);color:var(--red)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.controls input[type="search"],.controls select{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:9px 12px;font:600 14px var(--font-ui);color:var(--ink)}
+.controls input[type="search"]{flex:1 1 240px}
+.chip-row{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 16px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 13px;font:600 13px var(--font-ui);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--dark);color:var(--on-dark);border-color:var(--dark)}
+.league-block{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
+.league-head{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;background:var(--surface-2);font-weight:800;font-size:14px}
+.league-head .count{color:var(--muted);font-weight:600;font-size:13px}
+table.matches{width:100%;border-collapse:collapse;font-size:14px}
+table.matches th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:8px 12px;border-bottom:1px solid var(--line)}
+table.matches td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.matches tr:last-child td{border-bottom:0}
+td.time{font-family:var(--font-mono);font-weight:700;white-space:nowrap;color:var(--ink-2)}
+td.teams{font-weight:700;min-width:210px}
+td.teams .vs{color:var(--muted);font-weight:600}
+td.pickcell{white-space:nowrap;font-family:var(--font-mono);font-size:13px}
+td.pickcell b{background:var(--accent-soft);color:var(--accent-dark);border-radius:6px;padding:2px 7px}
+td.num{font-family:var(--font-mono);white-space:nowrap}
+.conf{font-family:var(--font-mono);font-weight:800}
+.conf small{color:var(--muted);font-weight:600}
+.band{background:var(--dark);color:var(--on-dark);border-radius:18px;padding:28px;margin:34px 0 18px}
+.band h2{margin:0 0 6px;font-size:26px;letter-spacing:-.02em}
+.band p{color:var(--on-dark-2);max-width:780px;margin:0 0 20px}
+.band-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.band-stats .num{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.band-stats .lbl{color:var(--on-dark-2);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.card h3{margin:0 0 14px;font-size:18px}
+.acc-summary{display:flex;gap:34px;flex-wrap:wrap;margin-bottom:16px}
+.acc-summary .num{font-size:32px;font-weight:800;letter-spacing:-.03em}
+.acc-summary .lbl{color:var(--muted);font-size:13px}
+.acc-row{padding:7px 0;border-top:1px solid var(--line)}
+.acc-row-head{display:flex;justify-content:space-between;font-size:14px}
 .acc-row-head .val{font-family:var(--font-mono);font-weight:700}
-.acc-row-head .n{color:var(--secondary);font-weight:500;font-family:var(--font-ui);font-size:13px}
-.acc-bar{height:8px;border-radius:999px;background:var(--surface-subtle);margin-top:8px;overflow:hidden}
-.acc-bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
-.calib-note{color:var(--secondary);font-size:13px;margin:16px 0 0}
-.sim-rows{margin-top:6px}
-.sim-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--outline);font-size:14px}
-.sim-row .k{color:var(--secondary)}
-.sim-row .v{font-family:var(--font-mono);font-weight:700;text-align:right}
-.sim-row .v.pos{color:var(--win)} .sim-row .v.neg{color:var(--lose)}
-.calib-table{width:100%;min-width:0;margin-top:8px}
-.csv-btn{font:inherit;font-size:13px;font-weight:700;cursor:pointer;background:var(--surface-subtle);color:var(--primary);border:1px solid var(--outline-strong);border-radius:var(--r-md);padding:9px 14px;min-height:40px}
-.csv-btn:hover{border-color:var(--primary)}
-.history-row{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid var(--outline)}
-.history-main{min-width:0}
-.history-teams{font-weight:600;font-size:15px;line-height:1.4}
-.history-meta{color:var(--secondary);font-size:13px;margin-top:2px}
-.history-side{text-align:right;flex-shrink:0}
-.ft-label{color:var(--secondary);font-size:11px;font-weight:700}
-.final-score{font-family:var(--font-mono);font-weight:700;font-size:18px}
-.verdict{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
-.verdict.ok{background:var(--win-bg);color:var(--win)}
-.verdict.no{background:var(--lose-bg);color:var(--lose)}
-.exact-note{color:var(--secondary);font-size:12px;margin-top:4px}
-
-/* Tabel pick */
-.table-scroll{overflow-x:auto;margin-top:18px}
-table{width:100%;border-collapse:collapse;min-width:640px}
-th{text-align:left;font-size:13px;font-weight:600;color:var(--secondary);padding:10px 12px;border-bottom:1px solid var(--outline-strong);white-space:nowrap}
-td{padding:15px 12px;border-bottom:1px solid var(--outline);vertical-align:top;font-size:14px}
-tr:last-child td{border-bottom:none}
-td .match-name{font-weight:600;font-size:15px}
-td .sub{color:var(--secondary);font-size:13px;margin-top:2px;max-width:420px}
-td.num,th.num{text-align:right}
-td .odds{font-family:var(--font-mono);font-weight:700;font-size:15px}
-.stake-label{display:inline-block;margin-top:5px;background:var(--surface-subtle);border:1px solid var(--outline);color:var(--secondary);font-family:var(--font-mono);font-size:12px;font-weight:600;padding:2px 8px;border-radius:var(--r-sm)}
-.profit{font-family:var(--font-mono);font-weight:700}
-.profit.pos{color:var(--win)}
-.profit.neg{color:var(--lose)}
-.status-badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;white-space:nowrap}
-.status-badge.win{background:var(--win-bg);color:var(--win)}
-.status-badge.lose{background:var(--lose-bg);color:var(--lose)}
-.status-badge.active{background:var(--accent-soft);color:var(--accent-deep)}
-.zero-note{color:var(--secondary);font-size:14px;margin:18px 0 0}
-
-/* Aturan / cara model / FAQ */
-.rules-grid{display:grid;grid-template-columns:7fr 5fr;gap:20px;align-items:start}
-.rules-list{list-style:none;margin:18px 0 0;padding:0;counter-reset:rule}
-.rules-list li{counter-increment:rule;display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--outline);font-size:15px}
-.rules-list li::before{content:counter(rule);font-family:var(--font-mono);font-weight:700;font-size:14px;width:30px;height:30px;flex-shrink:0;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-deep);border-radius:var(--r-md)}
-.limit-card p{color:var(--secondary);font-size:15px;margin:14px 0 0}
-.limit-card p strong{color:var(--primary)}
-
-/* Footer multi-kolom */
-footer{background:var(--primary);color:var(--bar-away);margin-top:20px}
-.footer-inner{max-width:1240px;margin:0 auto;padding:44px 20px 34px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
-.footer-inner .logo{color:var(--surface)}
-.footer-inner p{font-size:14px;max-width:420px}
-.footer-inner h3{color:var(--surface);font-family:var(--font-display);font-size:15px;margin:0 0 14px}
-.footer-inner ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
-.footer-inner a{text-decoration:none}
-.footer-inner a:hover{color:var(--surface)}
-.footer-note{max-width:1240px;margin:0 auto;padding:0 20px 30px;font-size:13px}
-
-.state-card{margin-top:28px}
-.state-card p{color:var(--secondary);margin:10px 0 0;max-width:560px}
-.retry-btn{font:inherit;font-weight:700;font-size:14px;cursor:pointer;margin-top:18px;background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--r-md);padding:11px 20px;transition:background-color .15s ease}
-.retry-btn:hover{background:var(--accent-deep)}
-
-@media (max-width:980px){
-  .hero{grid-template-columns:1fr;padding-top:32px}
-  .board-grid,.rules-grid{grid-template-columns:1fr}
-  .match-grid{grid-template-columns:1fr}
-  .footer-inner{grid-template-columns:1fr}
-}
-@media (max-width:760px){
-  .topbar{flex-wrap:wrap;gap:10px 14px;padding:12px 16px}
-  .nav-pills{order:3;width:100%;margin:0}
+.acc-row-head .n{color:var(--muted);font-weight:600}
+.acc-bar{height:6px;background:var(--surface-2);border-radius:99px;margin-top:5px;overflow:hidden}
+.acc-bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.sim-rows{margin:10px 0}
+.sim-row{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.sim-row .v{font-family:var(--font-mono);font-weight:700}
+.pos{color:var(--green)} .neg{color:var(--red)}
+.calib-note{color:var(--muted);font-size:13px}
+.calib-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.calib-table th,.calib-table td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+.calib-table .num,.matches .num{text-align:right}
+.history-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.history-teams{font-weight:700}
+.history-meta{color:var(--muted);font-size:13px}
+.history-side{text-align:right;white-space:nowrap}
+.ft-label{font-size:11px;font-weight:800;color:var(--muted)}
+.final-score{font:800 20px var(--font-mono)}
+.exact-note{font-size:12px;color:var(--green);font-weight:700}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 14px;font:700 13px var(--font-ui);cursor:pointer;color:var(--ink)}
+.btn:hover{background:var(--surface-2)}
+.pick-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+table.picks{width:100%;border-collapse:collapse;font-size:14px}
+table.picks th{text-align:left;font-size:12px;color:var(--muted);padding:8px;border-bottom:1px solid var(--line)}
+table.picks td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.match-name{font-weight:700}
+.sub{color:var(--muted);font-size:13px}
+.odds{font-family:var(--font-mono);font-weight:800}
+.profit{font-family:var(--font-mono);font-weight:800}
+.status-badge{font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px}
+.status-badge.win{background:var(--green-soft);color:var(--green)}
+.status-badge.lose{background:var(--red-soft);color:var(--red)}
+.status-badge.active{background:var(--surface-2);color:var(--ink-2)}
+.stake-label{display:inline-block;margin-top:4px;font:700 11px var(--font-mono);background:var(--surface-2);border-radius:6px;padding:1px 7px}
+.stat-list div{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.stat-list b{font-family:var(--font-mono)}
+.big-num{font-size:42px;font-weight:800;letter-spacing:-.03em;color:var(--accent-dark)}
+.chart-wrap{height:230px;position:relative}
+.chart-wrap canvas{width:100%;height:100%;display:block}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cols3 .card{margin:0}
+.cols3 p{color:var(--ink-2);margin:0}
+details.faq{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-s);padding:14px 18px;margin-bottom:9px}
+details.faq summary{font-weight:800;cursor:pointer;font-size:15px}
+details.faq p{color:var(--ink-2);margin:10px 0 2px}
+.empty-state{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:22px;color:var(--ink-2)}
+.state-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;text-align:center;margin:26px 0}
+footer{background:var(--dark);color:var(--on-dark-2);margin-top:44px;padding:38px 0 30px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:26px}
+footer h4{color:var(--on-dark);margin:0 0 10px;font-size:14px}
+footer a{color:var(--on-dark-2);text-decoration:none;display:block;padding:3px 0;font-size:14px}
+footer a:hover{color:var(--on-dark)}
+.foot-note{border-top:1px solid var(--dark-2);margin-top:26px;padding-top:16px;font-size:13px}
+@media(max-width:900px){
+  .feat-grid{grid-template-columns:1fr}
+  .band-stats{grid-template-columns:repeat(2,1fr)}
+  .pick-grid,.cols3{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
   .board-date{display:none}
-  main{padding:0 14px 44px}
-  .card{padding:20px}
-  .hero-stats{grid-template-columns:repeat(2,1fr)}
-  .team{font-size:17px}
-  section{scroll-margin-top:124px}
+  .topbar-in{gap:10px;flex-wrap:wrap;padding-top:8px}
+  .nav{order:3;flex-basis:100%;overflow-x:auto;margin:0;padding-bottom:8px}
+  .top-right{margin-left:auto}
+  .intro h1{font-size:27px}
+  table.matches th:nth-child(4),table.matches td:nth-child(4),
+  table.matches th:nth-child(5),table.matches td:nth-child(5){display:none}
+  td.teams{min-width:0}
 }
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none !important}
-}
-
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<a class="skip-link" href="#papan">Lewati ke papan prediksi</a>
-
-<div class="topbar-wrap">
-  <header class="topbar">
-    <a class="logo" href="#ringkasan"><span class="logo-mark">SR</span>Sideline <span>Syndicate</span></a>
-    <nav class="nav-pills" aria-label="Navigasi utama">
-      <a href="#ringkasan" class="active">Ringkasan</a>
-      <a href="#papan">Papan hari ini</a>
-      <a href="#akurasi">Akurasi</a>
-      <a href="#riwayat">Riwayat</a>
-      <a href="#value-pick">Value pick</a>
-      <a href="#aturan">Aturan</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#atas"><span class="logo-mark">SR</span><span>Sideline <em>Syndicate</em></span></a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#papan">Prediksi Hari Ini</a>
+      <a href="#semua">Semua Laga</a>
+      <a href="#rekam">Rekam Jejak</a>
+      <a href="#value-pick">Value Pick</a>
+      <a href="#cara">Cara Kerja</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <div class="topbar-right">
+    <div class="top-right">
       <span class="board-date" id="board-date"></span>
-      <span class="mode-badge">Mode kertas</span>
+      <button class="mode-btn" type="button" id="mode-btn">Mode kertas</button>
     </div>
-  </header>
-</div>
-
-<main>
-  <section id="ringkasan" class="hero" aria-label="Ringkasan">
-    <div>
-      <h1>Prediksi sepak bola <em>dari model</em>, hasil transparan</h1>
-      <p class="hero-lead">Sideline Syndicate memprediksi laga liga besar dan tim terkenal dengan model <strong>Elo + Dixon-Coles</strong>, ditulis sebelum kickoff dan tidak diubah sesudahnya. Setiap prediksi dihitung menurut skor akhir, baik tepat maupun salah, dan riwayatnya terbuka di halaman ini.</p>
-      <p class="data-info" id="data-info">Memuat data…</p>
-      <div class="hero-stats">
-        <div class="hero-stat"><div class="num" id="hero-board">—</div><div class="lbl">Laga di papan hari ini</div></div>
-        <div class="hero-stat"><div class="num" id="hero-history">—</div><div class="lbl">Prediksi sudah dihitung</div></div>
-        <div class="hero-stat"><div class="num" id="hero-accuracy">—</div><div class="lbl">Hasil 1X2 tepat</div></div>
-        <div class="hero-stat"><div class="num" id="hero-picks">—</div><div class="lbl">Value pick v3.1 tercatat</div></div>
-      </div>
-    </div>
-    <div class="coral-panel">
-      <div class="panel-label">Performa unit kumulatif</div>
-      <div class="big-number" id="stat-cumulative">—</div>
-      <p class="panel-note" id="stat-era-note">Era v3.1, mode kertas, stake flat 1 unit per pick.</p>
-      <div class="stat-rows">
-        <div class="stat-row"><span class="k">ROI</span><span class="v" id="stat-roi">—</span></div>
-        <div class="stat-row"><span class="k">Rekor menang / kalah</span><span class="v" id="stat-record">—</span></div>
-        <div class="stat-row"><span class="k">Tingkat kemenangan</span><span class="v" id="stat-winrate">—</span></div>
-        <div class="stat-row"><span class="k">Total pilihan</span><span class="v" id="stat-total">—</span></div>
-        <div class="stat-row"><span class="k">Hari nol pick</span><span class="v" id="stat-zero">—</span></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="card state-card" id="loading-state" role="status">
-    <h2>Memuat data</h2>
-    <p>Mengambil catatan pick dan papan prediksi terbaru.</p>
   </div>
-
-  <div class="card state-card" id="error-state" hidden>
+</header>
+<main class="wrap" id="atas">
+  <div class="intro">
+    <h1>Prediksi Sepak Bola dari Model</h1>
+    <p>Sideline Syndicate memprediksi laga liga besar dan tim terkenal dengan model <strong>Elo + Dixon-Coles</strong> untuk liga top Eropa dan probabilitas pasar untuk liga lain. Setiap prediksi ditulis sebelum kickoff, tidak diubah sesudahnya, dan dihitung menurut skor akhir, baik tepat maupun salah. Papan hari ini berisi <strong id="hero-board">…</strong> laga, <strong id="hero-history">…</strong> prediksi sudah dihitung dengan hasil 1X2 tepat <strong id="hero-accuracy">…</strong>, dan <strong id="hero-picks">…</strong> value pick v3.1 tercatat.</p>
+    <p class="data-info" id="data-info">Memuat data…</p>
+  </div>
+  <div class="state-box" id="loading-state"><h2>Memuat data</h2><p>Mengambil papan prediksi dan rekam jejak terbaru.</p></div>
+  <div class="state-box" id="error-state" hidden>
     <h2>Data gagal dimuat</h2>
-    <p id="error-detail">File data tidak bisa diambil. Periksa koneksi lalu coba lagi.</p>
-    <button class="retry-btn" id="retry-btn" type="button">Muat ulang</button>
+    <p id="error-detail">File data tidak bisa diambil.</p>
+    <button class="btn" type="button" id="retry-btn">Coba lagi</button>
   </div>
-
   <div id="content" hidden>
-    <section class="card chart-card" aria-label="Grafik unit kumulatif">
-      <h2>Unit kumulatif era v3.1</h2>
-      <p class="card-sub">Setiap titik adalah satu pick yang sudah selesai, mulai dari nol.</p>
-      <div class="chart-wrap"><canvas id="cum-chart" role="img" aria-label="Grafik garis unit kumulatif era v3.1"></canvas></div>
-      <p class="chart-empty" id="chart-note" hidden></p>
+    <div class="day-tabs" role="tablist" aria-label="Pilih hari">
+      <button class="day-tab" type="button" role="tab" data-day="today" aria-selected="true">Hari ini</button>
+      <button class="day-tab" type="button" role="tab" data-day="yesterday" aria-selected="false">Kemarin, sudah dihitung</button>
+    </div>
+    <section id="papan" aria-label="Prediksi hari ini">
+      <div class="sec-head"><h2 id="feat-title">Hari ini – Prediksi papan</h2></div>
+      <p class="sec-sub" id="board-sub">Probabilitas 1X2, skor terkuat, dan odds tiap laga.</p>
+      <div class="feat-grid" id="feat-body"></div>
+      <p class="calib-note" id="feat-note"></p>
     </section>
-
-    <section id="papan" aria-label="Papan prediksi hari ini">
-      <div class="section-head">
-        <p class="kicker">Hari ini</p>
-        <h2>Papan prediksi</h2>
-        <p id="board-sub">Probabilitas 1X2, skor terkuat, dan odds tiap laga. Tag Model berarti probabilitas dari model Elo + Dixon-Coles, tag Pasar dari harga odds yang dibersihkan marginnya.</p>
-      </div>
-      <div class="toolbar">
-        <label for="board-search">Cari tim</label>
-        <input class="search-input" id="board-search" type="search" placeholder="Nama tim atau liga" autocomplete="off">
-        <label for="board-sort">Urutkan</label>
-        <select class="sort-select" id="board-sort">
-          <option value="kickoff">Jam kickoff</option>
+    <section id="semua" aria-label="Semua laga papan">
+      <div class="sec-head"><h2>Semua Laga</h2></div>
+      <p class="sec-sub">Daftar lengkap laga papan hari ini per liga, dengan pilihan 1X2 terkuat, peluang dua hasil, skor terkuat, dan skor kepercayaan dari probabilitas pilihan terkuat.</p>
+      <div class="controls">
+        <input type="search" id="board-search" placeholder="Cari tim atau liga" aria-label="Cari tim atau liga">
+        <select id="board-sort" aria-label="Urutkan papan">
+          <option value="kickoff">Urut kickoff</option>
           <option value="prob">Probabilitas terkuat</option>
-          <option value="league">Liga</option>
+          <option value="league">Urut liga</option>
         </select>
       </div>
-      <div class="chip-row" id="chip-row" role="group" aria-label="Saring papan prediksi"></div>
+      <div class="chip-row" id="chip-row"></div>
       <div id="board-body"></div>
     </section>
-
-    <div class="section-head">
-      <p class="kicker">Rekam jejak</p>
-      <h2>Seberapa akurat prediksi kami?</h2>
-      <p>Semua prediksi dihitung dari skor akhir, termasuk yang salah. Prediksi yang meleset tidak pernah dihapus dari riwayat.</p>
-    </div>
-    <div class="board-grid">
-      <section id="akurasi" class="card" aria-label="Akurasi prediksi">
-        <h2>Akurasi per liga</h2>
-        <p class="card-sub">Dihitung dari riwayat prediksi yang laganya sudah selesai.</p>
-        <div id="accuracy-body"></div>
-      </section>
-      <section id="riwayat" class="card" aria-label="Riwayat prediksi">
-        <h2>Riwayat prediksi, sudah dihitung</h2>
-        <p class="card-sub">Prediksi sebelum kickoff melawan skor akhir.</p>
-        <div class="chip-row" id="history-chips" role="group" aria-label="Saring riwayat prediksi"></div>
-        <div id="history-body"></div>
-        <div class="toolbar"><button class="csv-btn" id="csv-btn" type="button">Unduh riwayat CSV</button></div>
-      </section>
-    </div>
-
-    <section id="value-pick" aria-label="Buku besar value pick">
-      <div class="section-head">
-        <p class="kicker">Saringan v3.1</p>
-        <h2>Buku besar value pick</h2>
-        <p>Hanya pick yang lolos saringan v3.1. ROI di atas dihitung dari daftar ini saja, bukan dari seluruh papan prediksi.</p>
+    <section id="rekam" aria-label="Rekam jejak">
+      <div class="band">
+        <h2>Rekam jejak kami</h2>
+        <p>Setiap prediksi papan dihitung berdasarkan skor akhir, termasuk yang salah. Prediksi yang meleset tidak pernah dihapus, dan akurasi selalu ditampilkan bersama ROI simulasinya, dipisah sumber model dan pasar.</p>
+        <div class="band-stats" id="band-stats"></div>
       </div>
-      <div class="card">
-        <div class="table-scroll" style="margin-top:0">
-          <table>
-            <thead><tr>
-              <th scope="col">Pertandingan</th>
-              <th scope="col">Pilihan</th>
-              <th scope="col" class="num">Odds</th>
-              <th scope="col" class="num">Hasil</th>
-              <th scope="col">Status</th>
-            </tr></thead>
-            <tbody id="pick-rows"></tbody>
-          </table>
-        </div>
-        <p class="zero-note" id="zero-note" hidden></p>
+      <div class="card" id="akurasi">
+        <h3>Seberapa akurat prediksi kami?</h3>
+        <div id="accuracy-body"></div>
+      </div>
+      <div class="card" id="riwayat">
+        <div class="sec-head" style="margin-top:0"><h3 style="margin:0">Riwayat prediksi, sudah dihitung</h3>
+        <button class="btn" type="button" id="csv-btn">Unduh CSV</button></div>
+        <div class="chip-row" id="history-chips"></div>
+        <div id="history-body"></div>
       </div>
     </section>
-
-    <section id="aturan" aria-label="Aturan papan">
-      <div class="section-head">
-        <p class="kicker">Di balik prediksi</p>
-        <h2>Cara model dan aturan kami</h2>
-        <p>Sistem v3.1 yang berlaku sejak 15 Desember 2026.</p>
-      </div>
-      <div class="rules-grid">
+    <section id="value-pick" aria-label="Buku besar value pick">
+      <div class="sec-head"><h2>Value pick v3.1</h2></div>
+      <p class="sec-sub">Terpisah dari papan: pick hanya terbit bila lolos saringan value yang ketat, maksimal 3 per hari dan boleh nol. Mode kertas, stake flat 1 unit.</p>
+      <div class="pick-grid">
         <div class="card">
-          <h2>Aturan papan</h2>
-          <ol class="rules-list">
-            <li><span><b>Parlay dihentikan total.</b> Hanya single, maksimal 3 pick per hari, dan boleh nol bila tidak ada yang lolos.</span></li>
-            <li><span><b>Ambang value.</b> Pick hanya bila EV estimasi mandiri minimal +5%, khusus pilihan kandang minimal +8%, dengan margin pasar maksimal 6%.</span></li>
-            <li><span><b>Rentang odds 1,85–3,50.</b> Di luar rentang itu tidak dipick, seberapa pun menariknya.</span></li>
-            <li><span><b>Stake flat 1 unit.</b> Semua pick sama besar, tidak ada kejar kerugian.</span></li>
-            <li><span><b>Model sebagai baseline dan bendera merah.</b> Model Elo + Dixon-Coles memberi probabilitas awal; bila model berbeda lebih dari 10 poin persen dari harga pasar, sisi itu tidak dipick.</span></li>
-            <li><span><b>Prediksi papan ditulis sebelum kickoff dan tidak diubah.</b> Riwayat dan akurasi dihitung dari prediksi asli itu.</span></li>
-          </ol>
+          <table class="picks">
+            <thead><tr><th scope="col">Pertandingan</th><th scope="col">Pilihan</th><th scope="col" class="num">Odds</th><th scope="col" class="num">Profit</th><th scope="col">Status</th></tr></thead>
+            <tbody id="pick-rows"></tbody>
+          </table>
+          <p class="calib-note" id="zero-note" hidden></p>
+          <h3 style="margin-top:22px">Unit kumulatif era v3.1</h3>
+          <div class="chart-wrap"><canvas id="cum-chart" aria-label="Grafik unit kumulatif"></canvas></div>
+          <p class="calib-note" id="chart-note" hidden></p>
         </div>
-        <div class="card limit-card">
-          <h2>Catatan keterbatasan model</h2>
-          <p><strong>Pasar biasanya lebih akurat dari model.</strong> Pada backtest 4.728 laga tanpa lookahead, harga penutupan pasar mengalahkan model di semua liga dan musim yang diuji. Karena itu probabilitas papan adalah perkiraan, bukan jaminan hasil.</p>
-          <p>Model terlatih penuh untuk liga top Eropa. Liga di luar cakupan itu ditandai <strong>Pasar</strong>: probabilitasnya dari odds 1xbet yang dibersihkan marginnya, bukan dari model.</p>
-          <p>Ini mode kertas. Tidak ada uang asli yang dipertaruhkan, dan catatan unit di halaman ini adalah simulasi pencatatan, bukan janji keuntungan.</p>
+        <div class="card">
+          <div style="color:var(--muted);font-size:13px">Performa unit kumulatif</div>
+          <div class="big-num" id="stat-cumulative">—</div>
+          <p class="calib-note" id="stat-era-note">Era v3.1, mode kertas, stake flat 1 unit per pick.</p>
+          <div class="stat-list">
+            <div><span>ROI</span><b id="stat-roi">—</b></div>
+            <div><span>Rekor menang / kalah</span><b id="stat-record">—</b></div>
+            <div><span>Tingkat kemenangan</span><b id="stat-winrate">—</b></div>
+            <div><span>Total pilihan</span><b id="stat-total">—</b></div>
+            <div><span>Hari nol pick</span><b id="stat-zero">—</b></div>
+          </div>
         </div>
       </div>
+    </section>
+    <section id="cara" aria-label="Cara kerja model">
+      <div class="sec-head"><h2>Di balik prediksi</h2></div>
+      <p class="sec-sub">Cara model dan aturan kami, apa adanya termasuk batasnya.</p>
+      <div class="cols3">
+        <div class="card"><h3>Model Elo + Dixon-Coles</h3><p>Rating Elo tiap tim diperbarui dari hasil laga, lalu model Dixon-Coles mengubahnya menjadi probabilitas 1X2 dan skor terkuat untuk 17 liga Eropa. Laga di luar cakupan model memakai probabilitas dari odds pasar yang dibersihkan marginnya, dan ditandai tag Pasar.</p></div>
+        <div class="card"><h3>Ditulis sebelum kickoff</h3><p>Prediksi papan diterbitkan pada run analisis pagi sebelum laga dimulai dan tidak diubah sesudahnya. Sesudah laga selesai, hasilnya dihitung menurut skor akhir dan masuk riwayat, tepat maupun salah.</p></div>
+        <div class="card"><h3>Batas yang jujur</h3><p>Backtest kami menunjukkan harga penutupan pasar lebih tajam daripada model. Karena itu papan adalah transparansi akurasi, bukan janji keuntungan, dan value pick hanya terbit bila saringan ketatnya lolos. Statistik seperti xG, susunan pemain, dan market gol tidak ditampilkan karena datanya tidak kami miliki untuk semua laga.</p></div>
+      </div>
+    </section>
+    <section id="faq" aria-label="Pertanyaan umum">
+      <div class="sec-head"><h2>Ada pertanyaan?</h2></div>
+      <details class="faq"><summary>Seberapa akurat prediksinya?</summary><p>Angkanya tampil di bagian Rekam Jejak dari riwayat nyata yang sudah dihitung, lengkap dengan ROI simulasi flat mengikuti pilihan terkuat, dipisah sumber model dan pasar. Tingkat kemenangan bukan tingkat keuntungan.</p></details>
+      <details class="faq"><summary>Apa beda tag Model dan Pasar?</summary><p>Model berarti probabilitas berasal dari model Elo + Dixon-Coles kami. Pasar berarti probabilitas dihitung dari odds bandar yang dibersihkan marginnya, dipakai untuk liga di luar cakupan model.</p></details>
+      <details class="faq"><summary>Apa arti skor kepercayaan /10?</summary><p>Skor itu adalah probabilitas pilihan terkuat dibagi sepuluh. Skor 6,3 berarti pilihan terkuat dinilai berpeluang sekitar 63%. Ini penilaian probabilitas, bukan jaminan hasil.</p></details>
+      <details class="faq"><summary>Kenapa sering tidak ada value pick?</summary><p>Saringan v3.1 menuntut keunggulan estimasi yang besar terhadap harga pasar. Bila tidak ada kandidat yang lolos, hari itu nol pick dan alasannya dicatat. Itu hasil yang benar menurut sistemnya, bukan kegagalan data.</p></details>
+      <details class="faq"><summary>Apakah ini saran taruhan?</summary><p>Tidak. Halaman ini menampilkan analisis probabilitas dan rekam jejaknya dalam mode kertas. Keputusan apa pun di luar itu sepenuhnya milik pembaca, dan mempertaruhkan uang membawa risiko finansial yang nyata.</p></details>
     </section>
   </div>
 </main>
-
 <footer>
-  <div class="footer-inner">
-    <div>
-      <a class="logo" href="#ringkasan"><span class="logo-mark">SR</span>Sideline <span>Syndicate</span></a>
-      <p>Prediksi sepak bola dari model Elo + Dixon-Coles dengan rekam jejak terbuka. Data diperbarui pada run analisis harian 09.00 WIB, bukan realtime.</p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><h4>Sideline Syndicate</h4><p style="margin:0;font-size:14px">Prediksi sepak bola dari model Elo + Dixon-Coles dan harga pasar, ditulis sebelum kickoff dan dihitung terbuka.</p></div>
+      <div><h4>Prediksi</h4><a href="#papan">Prediksi Hari Ini</a><a href="#semua">Semua Laga</a><a href="#value-pick">Value Pick</a></div>
+      <div><h4>Transparansi</h4><a href="#rekam">Rekam Jejak</a><a href="#riwayat">Riwayat Prediksi</a><a href="#akurasi">Akurasi</a></div>
+      <div><h4>Tentang</h4><a href="#cara">Cara Kerja</a><a href="#faq">FAQ</a></div>
     </div>
-    <div>
-      <h3>Halaman</h3>
-      <ul>
-        <li><a href="#papan">Papan hari ini</a></li>
-        <li><a href="#akurasi">Akurasi</a></li>
-        <li><a href="#riwayat">Riwayat prediksi</a></li>
-        <li><a href="#value-pick">Value pick</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Sistem</h3>
-      <ul>
-        <li><a href="#aturan">Aturan v3.1</a></li>
-        <li><a href="#ringkasan">Ringkasan performa</a></li>
-      </ul>
-    </div>
+    <div class="foot-note">Mode kertas, bukan saran taruhan. Data diperbarui pada run analisis 09.00 WIB. © 2026 Sideline Syndicate.</div>
   </div>
-  <div class="footer-note">Sideline Syndicate — Live Bet v3.1 + model Elo Dixon-Coles. Mode kertas, bukan saran taruhan.</div>
 </footer>
-
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -438,8 +332,8 @@ function drawChart(){
   const dpr=window.devicePixelRatio||1;
   canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
   const ctx=canvas.getContext("2d"), css=getComputedStyle(document.documentElement);
-  const accent=css.getPropertyValue("--accent").trim(), outline=css.getPropertyValue("--outline").trim(),
-        secondary=css.getPropertyValue("--secondary").trim(), primary=css.getPropertyValue("--primary").trim();
+  const accent=css.getPropertyValue("--accent").trim(), outline=css.getPropertyValue("--line").trim(),
+        secondary=css.getPropertyValue("--muted").trim(), primary=css.getPropertyValue("--ink").trim();
   ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
   const padL=44,padR=16,padT=22,padB=30, values=chartPoints.map(p=>p.value);
   let min=Math.min(0,...values), max=Math.max(0,...values);
@@ -518,7 +412,8 @@ function renderPicks(data){
   else zn.hidden=true;
 }
 
-let boardMatches=[], activeFilter="semua", boardQuery="", boardSort="kickoff";
+let boardMatches=[], activeFilter="semua", boardQuery="", boardSort="kickoff", dayTab="today";
+function initials(name){ return String(name||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
 function probOf(m){
   const p=m.prob||{}; let h=Number(p.h),d=Number(p.d),a=Number(p.a);
   if(![h,d,a].every(Number.isFinite)) return null;
@@ -526,33 +421,78 @@ function probOf(m){
   const t=h+d+a; if(t<=0) return null;
   return {h:h/t*100,d:d/t*100,a:a/t*100};
 }
-function matchHtml(m){
-  const prob=probOf(m), odds=m.odds||{};
-  const sourceTag=String(m.source||"").toLowerCase()==="model"?'<span class="tag">Model</span>':'<span class="tag">Pasar</span>';
-  const pickTag=m.is_pick?'<span class="tag pick-tag">Value pick</span>':"";
-  const pred=predictedOutcome(m);
+
+function sourceTag(m){
+  const t=String(m.source||"").toLowerCase()==="model"?'<span class="tag">Model</span>':'<span class="tag">Pasar</span>';
+  return (m.is_pick?'<span class="tag pick-tag">Value pick</span> ':"")+t;
+}
+function featHtml(m,graded){
+  const prob=probOf(m), odds=m.odds||{}, pred=predictedOutcome(m), score=graded?actualScore(m):null;
   const bestLabel=pred?{h:m.home,d:"Seri",a:m.away}[pred.key]:"";
   const conf=pred?fmtNum(pred.prob/10,1):"—";
-  const chip=(k,label)=>'<div class="odds-chip'+(pred&&pred.key===k?" best":"")+'"><span class="oc-k">'+label+'</span><span class="oc-v">'+(odds[k]!=null?fmtNum(odds[k],2):"—")+'</span>'+(prob?'<span class="oc-p">'+pct1(prob[k])+"</span>":"")+"</div>";
-  const bar=prob
-    ?'<div class="prob-bar" role="img" aria-label="Probabilitas kandang '+pct1(prob.h)+", seri "+pct1(prob.d)+", tandang "+pct1(prob.a)+'">'+
-      '<div class="seg-h" style="width:'+prob.h.toFixed(1)+'%"></div>'+
-      '<div class="seg-d" style="width:'+prob.d.toFixed(1)+'%"></div>'+
-      '<div class="seg-a" style="width:'+prob.a.toFixed(1)+'%"></div></div>'
-    :'<p class="match-meta">Probabilitas belum tersedia untuk laga ini.</p>';
-  return '<article class="match'+(m.is_pick?" is-pick":"")+'">'+
-    '<div class="match-league"><span>'+esc(m.league||"Liga lain")+'</span><span class="match-kick">'+esc(fmtDateShort(m.date))+(m.kickoff_wib?" · "+esc(fmtTime(m.kickoff_wib)):"")+"</span></div>"+
-    '<div class="match-teams"><div class="team">'+esc(m.home)+'</div><div class="vs-badge">vs</div><div class="team away">'+esc(m.away)+"</div></div>"+
-    '<div class="odds-row">'+chip("h","1")+chip("d","X")+chip("a","2")+"</div>"+bar+
-    '<div class="best-tip"><div><span class="bt-label">Pilihan terkuat</span><strong>'+esc(bestLabel)+'</strong>'+
-    (m.score_mode?'<span class="bt-sub">Skor terkuat '+esc(m.score_mode)+"</span>":"")+
-    '</div><div class="bt-conf"><b>'+conf+'</b><span>/10</span></div></div>'+
-    '<div class="match-foot"><span class="match-src">'+(String(m.source||"").toLowerCase()==="model"?"Diprediksi model Elo + Dixon-Coles sebelum kickoff.":"Probabilitas dari odds pasar yang dibersihkan marginnya.")+'</span><span class="match-tags">'+pickTag+sourceTag+"</span></div></article>";
+  const actual=score?(score.h>score.a?"h":score.h<score.a?"a":"d"):null;
+  const verdict=score&&pred?'<span class="verdict '+(pred.key===actual?"ok":"no")+'">'+(pred.key===actual?"Tembus":"Meleset")+"</span>":"";
+  const oddsLine=["h","d","a"].map(k=>'<span class="'+(pred&&pred.key===k?"win":"")+'">'+({h:"1",d:"X",a:"2"}[k])+" · <b>"+(odds[k]!=null?fmtNum(odds[k],2):"—")+"</b></span>").join("");
+  const dc=prob?Math.max(prob.h+prob.d,prob.d+prob.a):null;
+  const dcLabel=prob?(prob.h+prob.d>=prob.d+prob.a?"1X":"X2"):"";
+  const rows=prob?
+    "<tr><td>Probabilitas 1 / X / 2</td><td>"+pct1(prob.h)+" / "+pct1(prob.d)+" / "+pct1(prob.a)+"</td></tr>"+
+    "<tr><td>Peluang dua hasil ("+dcLabel+")</td><td>"+pct1(dc)+"</td></tr>"+
+    (m.score_mode?"<tr><td>Skor terkuat</td><td>"+esc(m.score_mode)+"</td></tr>":""):"";
+  const bar=prob?'<div class="prob-bar" role="img" aria-label="Probabilitas kandang '+pct1(prob.h)+", seri "+pct1(prob.d)+", tandang "+pct1(prob.a)+'"><div class="seg-h" style="width:'+prob.h.toFixed(1)+'%"></div><div class="seg-d" style="width:'+prob.d.toFixed(1)+'%"></div><div class="seg-a" style="width:'+prob.a.toFixed(1)+'%"></div></div>':"";
+  return '<article class="feat">'+
+    '<div class="feat-league"><span>'+esc(m.league||"Liga lain")+'</span><span>'+sourceTag(m)+"</span></div>"+
+    '<div class="feat-teams"><div class="feat-team"><span class="badge">'+esc(initials(m.home))+"</span>"+esc(m.home)+"</div>"+
+    '<div class="feat-mid">'+(score?score.h+"–"+score.a:esc(fmtTime(m.kickoff_wib).replace(" WIB","")))+"<small>"+(score?"FT":esc(fmtDateShort(m.date))+" WIB")+"</small></div>"+
+    '<div class="feat-team"><span class="badge">'+esc(initials(m.away))+"</span>"+esc(m.away)+"</div></div>"+
+    '<div class="odds-line">'+oddsLine+"</div>"+bar+
+    (rows?'<table class="prob-table">'+rows+"</table>":"")+
+    '<div class="best-tip"><div><span class="bt-label">Best Tip</span><strong>'+esc(bestLabel)+"</strong>"+
+    '<span class="bt-sub">'+(String(m.source||"").toLowerCase()==="model"?"Diprediksi model sebelum kickoff.":"Probabilitas pasar sebelum kickoff.")+"</span></div>"+
+    '<div style="text-align:right">'+verdict+'<div class="bt-conf"><b>'+conf+"</b><span>/10</span></div></div></div></article>";
+}
+function renderFeatured(){
+  const body=$("feat-body"), title=$("feat-title"), note=$("feat-note");
+  if(dayTab==="today"){
+    title.textContent="Hari ini – Prediksi papan";
+    const top=boardMatches.slice().sort((a,b)=>{
+      const pa=predictedOutcome(a),pb=predictedOutcome(b);
+      return (pb?pb.prob:0)-(pa?pa.prob:0);
+    }).slice(0,6);
+    body.innerHTML=top.length?top.map(m=>featHtml(m,false)).join("")
+      :'<p class="empty-state"><strong>Papan hari ini belum terisi.</strong> Papan terisi pada run analisis 09.00 WIB.</p>';
+    note.textContent=boardMatches.length?"Menampilkan "+top.length+" laga dengan probabilitas pilihan terkuat tertinggi dari "+boardMatches.length+" laga papan. Daftar lengkapnya ada di Semua Laga di bawah.":"";
+  }else{
+    title.textContent="Kemarin – Prediksi, sudah dihitung";
+    const dates=[...new Set(gradedAll.map(g=>g.m.date))].sort();
+    const last=dates[dates.length-1];
+    const rows=gradedAll.filter(g=>g.m.date===last);
+    const ok=rows.filter(g=>g.correct).length;
+    body.innerHTML=rows.length?rows.slice(0,6).map(g=>featHtml(g.m,true)).join("")
+      :'<p class="empty-state">Belum ada prediksi yang selesai dihitung.</p>';
+    note.textContent=rows.length?"Dari "+rows.length+" prediksi "+fmtDate(last)+" yang sudah ada hasilnya, "+ok+" di antaranya tembus. Setiap prediksi dihitung menurut skor akhir, baik tembus maupun meleset. Riwayat lengkapnya ada di Rekam Jejak.":"";
+  }
+}
+function rowHtml(m){
+  const prob=probOf(m), odds=m.odds||{}, pred=predictedOutcome(m);
+  const pickCode=pred?{h:"1",d:"X",a:"2"}[pred.key]:"—";
+  const pickOdds=pred&&odds[pred.key]!=null?fmtNum(odds[pred.key],2):"—";
+  const dc=prob?Math.max(prob.h+prob.d,prob.d+prob.a):null;
+  const dcLabel=prob?(prob.h+prob.d>=prob.d+prob.a?"1X":"X2"):"—";
+  return "<tr>"+
+    '<td class="time">'+esc(fmtTime(m.kickoff_wib).replace(" WIB",""))+"</td>"+
+    '<td class="teams">'+esc(m.home)+' <span class="vs">vs</span> '+esc(m.away)+"</td>"+
+    '<td class="pickcell"><b>'+pickCode+"</b> "+pickOdds+"</td>"+
+    '<td class="pickcell">'+dcLabel+" "+(dc!=null?pct1(dc):"—")+"</td>"+
+    '<td class="num">'+esc(m.score_mode||"—")+"</td>"+
+    '<td class="pickcell"><b>'+pickCode+"</b> "+pickOdds+"</td>"+
+    '<td class="conf">'+(pred?fmtNum(pred.prob/10,1):"—")+"<small>/10</small></td>"+
+    "<td>"+sourceTag(m)+"</td></tr>";
 }
 function renderBoard(){
   const body=$("board-body");
   if(!boardMatches.length){
-    body.innerHTML='<p class="empty-state"><strong>Papan hari ini belum terisi.</strong> Papan terisi pada run analisis 09.00 WIB dengan semua laga liga besar malam itu. Sampai saat itu, yang tampil di halaman ini adalah catatan pick v3.1 yang sudah nyata.</p>';
+    body.innerHTML='<p class="empty-state"><strong>Papan hari ini belum terisi.</strong> Papan terisi pada run analisis 09.00 WIB dengan semua laga liga besar malam itu.</p>';
     return;
   }
   let list=boardMatches.slice();
@@ -571,8 +511,9 @@ function renderBoard(){
   const groups=new Map();
   list.forEach(m=>{const k=m.league||"Liga lain";if(!groups.has(k))groups.set(k,[]);groups.get(k).push(m);});
   body.innerHTML=[...groups.entries()].map(([league,ms])=>
-    '<div class="league-group"><h3>'+esc(league)+'<span class="count">'+ms.length+" laga</span></h3>"+
-    '<div class="match-grid">'+ms.map(matchHtml).join("")+'</div>'+"</div>").join("");
+    '<div class="league-block"><div class="league-head"><span>'+esc(league)+'</span><span class="count">'+ms.length+" laga</span></div>"+
+    '<table class="matches"><thead><tr><th scope="col">Waktu</th><th scope="col">Pertandingan</th><th scope="col">1X2</th><th scope="col">Dua hasil</th><th scope="col" class="num">Skor</th><th scope="col">Best Tip</th><th scope="col">Kepercayaan</th><th scope="col">Sumber</th></tr></thead><tbody>'+
+    ms.map(rowHtml).join("")+"</tbody></table></div>").join("");
 }
 function renderChips(){
   const row=$("chip-row");
@@ -679,7 +620,7 @@ function renderAccuracyAndHistory(history){
   if(!graded.length){
     accBody.innerHTML='<p class="empty-state">Belum ada prediksi yang laganya selesai, jadi akurasi belum bisa dihitung. Angka akurasi muncul dari riwayat nyata, bukan contoh.</p>';
     histBody.innerHTML='<p class="empty-state">Riwayat masih kosong. Prediksi pertama masuk ke sini setelah laganya selesai, lengkap dengan skor akhir dan tanda tepat atau salah.</p>';
-    $("history-chips").innerHTML=""; $("csv-btn").hidden=true;
+    $("history-chips").innerHTML=""; $("csv-btn").hidden=true; $("band-stats").innerHTML="";
     return;
   }
   const total=graded.length, correct=graded.filter(g=>g.correct).length;
@@ -693,6 +634,11 @@ function renderAccuracyAndHistory(history){
     simModel=simStats(graded.filter(g=>String(g.m.source||"").toLowerCase()==="model")),
     simPasar=simStats(graded.filter(g=>String(g.m.source||"").toLowerCase()!=="model")),
     br=brier(graded);
+  $("band-stats").innerHTML=
+    '<div><div class="num">'+total+'</div><div class="lbl">Prediksi sudah dihitung</div></div>'+
+    '<div><div class="num">'+pct1(correct/total*100)+'</div><div class="lbl">Hasil 1X2 tepat ('+correct+"/"+total+")</div></div>"+
+    '<div><div class="num">'+(simModel.n?fmtSigned(simModel.roi,1)+"%":"—")+'</div><div class="lbl">ROI simulasi sumber model ('+simModel.ok+"/"+simModel.n+")</div></div>"+
+    '<div><div class="num">'+(simPasar.n?fmtSigned(simPasar.roi,1)+"%":"—")+'</div><div class="lbl">ROI simulasi sumber pasar ('+simPasar.ok+"/"+simPasar.n+")</div></div>";
   const simRow=(label,st)=>st.n?'<div class="sim-row"><span class="k">'+label+" ("+st.ok+"/"+st.n+')</span><span class="v '+(st.profit>=0?"pos":"neg")+'">'+fmtSigned(st.profit,2)+"u, ROI "+fmtSigned(st.roi,1)+"%</span></div>":"";
   const buckets=[[30,45],[45,55],[55,65],[65,101]].map(([lo,hi])=>{
     const rows=graded.filter(g=>g.pred.prob>=lo&&g.pred.prob<hi);
@@ -776,7 +722,8 @@ async function load(){
     }
     const pred=predictions||{};
     boardMatches=Array.isArray(pred.matches)?pred.matches:[];
-    activeFilter="semua"; boardQuery=""; boardSort="kickoff"; historyFilter="semua";
+    activeFilter="semua"; boardQuery=""; boardSort="kickoff"; historyFilter="semua"; dayTab="today";
+    document.querySelectorAll(".day-tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.day==="today")));
     $("board-search").value=""; $("board-sort").value="kickoff";
     const boardDate=pred.board_date||null, updated=pred.updated||boardDate;
     const lastZero=Array.isArray(data.zero_days)&&data.zero_days.length?data.zero_days[data.zero_days.length-1].date:null;
@@ -791,7 +738,7 @@ async function load(){
     $("loading-state").hidden=true; $("content").hidden=false;
     const hb=$("hero-board"); if(hb) hb.textContent=boardMatches.length;
     renderSummary(data); renderChips(); renderBoard();
-    renderAccuracyAndHistory(pred.history); renderPicks(data);
+    renderAccuracyAndHistory(pred.history); renderPicks(data); renderFeatured();
     requestAnimationFrame(drawChart);
   }catch(err){
     $("loading-state").hidden=true; $("error-state").hidden=false;
@@ -803,9 +750,15 @@ $("retry-btn").addEventListener("click",load);
 $("board-search").addEventListener("input",e=>{boardQuery=e.target.value.trim();renderBoard();});
 $("board-sort").addEventListener("change",e=>{boardSort=e.target.value;renderBoard();});
 $("csv-btn").addEventListener("click",downloadCsv);
+$("mode-btn").addEventListener("click",()=>{ document.getElementById("value-pick").scrollIntoView({behavior:"smooth"}); });
+document.querySelectorAll(".day-tab").forEach(btn=>btn.addEventListener("click",()=>{
+  dayTab=btn.dataset.day;
+  document.querySelectorAll(".day-tab").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));
+  renderFeatured();
+}));
 
-const navLinks=[...document.querySelectorAll(".nav-pills a")];
-const sections=["ringkasan","papan","akurasi","riwayat","value-pick","aturan"].map(id=>$(id)).filter(Boolean);
+const navLinks=[...document.querySelectorAll(".nav a")];
+const sections=["papan","semua","rekam","value-pick","cara","faq"].map(id=>$(id)).filter(Boolean);
 if("IntersectionObserver" in window){
   const seen=new IntersectionObserver(entries=>{
     entries.forEach(e=>{ if(e.isIntersecting)
